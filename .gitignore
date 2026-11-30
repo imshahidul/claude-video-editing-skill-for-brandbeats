@@ -1,0 +1,15 @@
+node_modules/
+*.mp4
+*.aac
+*.jpg
+*.png
+*.gif
+.DS_Store
+Thumbs.db
+visual_temp.mp4
+mixed_audio.aac
+remotion/public/fonts/
+remotion/public/sfx/
+remotion/public/vo.mp3
+remotion/out/
+*.mp3.cues.json

@@ -1,0 +1,734 @@
+[
+ {
+  "moment": 12.58,
+  "sound": "whoosh-medium-soft",
+  "start": 12.351,
+  "db": -7.0
+ },
+ {
+  "moment": 16.36,
+  "sound": "whoosh-slow-soft",
+  "start": 15.908,
+  "db": -7.0
+ },
+ {
+  "moment": 19.6,
+  "sound": "whoosh-medium-soft",
+  "start": 19.371,
+  "db": -7.0
+ },
+ {
+  "moment": 30.58,
+  "sound": "whoosh-slow-soft",
+  "start": 30.128,
+  "db": -7.0
+ },
+ {
+  "moment": 40.83,
+  "sound": "whoosh-medium-soft",
+  "start": 40.601,
+  "db": -7.0
+ },
+ {
+  "moment": 45.2,
+  "sound": "whoosh-slow-soft",
+  "start": 44.748,
+  "db": -7.0
+ },
+ {
+  "moment": 54.8,
+  "sound": "whoosh-medium-soft",
+  "start": 54.571,
+  "db": -7.0
+ },
+ {
+  "moment": 62.31,
+  "sound": "whoosh-slow-soft",
+  "start": 61.858,
+  "db": -7.0
+ },
+ {
+  "moment": 65.38,
+  "sound": "whoosh-medium-soft",
+  "start": 65.151,
+  "db": -7.0
+ },
+ {
+  "moment": 74.64,
+  "sound": "whoosh-slow-soft",
+  "start": 74.188,
+  "db": -7.0
+ },
+ {
+  "moment": 80.87,
+  "sound": "whoosh-medium-soft",
+  "start": 80.641,
+  "db": -7.0
+ },
+ {
+  "moment": 90.76,
+  "sound": "whoosh-slow-soft",
+  "start": 90.308,
+  "db": -7.0
+ },
+ {
+  "moment": 104.51,
+  "sound": "whoosh-medium-soft",
+  "start": 104.281,
+  "db": -7.0
+ },
+ {
+  "moment": 109.99,
+  "sound": "whoosh-slow-soft",
+  "start": 109.538,
+  "db": -7.0
+ },
+ {
+  "moment": 116.96,
+  "sound": "whoosh-medium-soft",
+  "start": 116.731,
+  "db": -7.0
+ },
+ {
+  "moment": 0.5,
+  "sound": "whoosh-slow-soft",
+  "start": 0.048,
+  "db": -5.0
+ },
+ {
+  "moment": 3.35,
+  "sound": "pop-small-in",
+  "start": 3.34,
+  "db": -5.0
+ },
+ {
+  "moment": 4.95,
+  "sound": "whoosh-medium-soft",
+  "start": 4.721,
+  "db": -7.0
+ },
+ {
+  "moment": 5.0,
+  "sound": "keyboard-typing-steady-medium",
+  "start": 5.0,
+  "db": -7.0
+ },
+ {
+  "moment": 6.6,
+  "sound": "keyboard-typing-steady-medium",
+  "start": 6.6,
+  "db": -7.0
+ },
+ {
+  "moment": 5.25,
+  "sound": "notification-success-soft",
+  "start": 5.25,
+  "db": -9.0
+ },
+ {
+  "moment": 7.25,
+  "sound": "pop-small-in",
+  "start": 7.24,
+  "db": -5.0
+ },
+ {
+  "moment": 9.85,
+  "sound": "notification-error-soft",
+  "start": 9.85,
+  "db": -6.0
+ },
+ {
+  "moment": 10.1,
+  "sound": "digital-power-down",
+  "start": 10.1,
+  "db": -8.0
+ },
+ {
+  "moment": 10.4,
+  "sound": "impact-light-firm",
+  "start": 10.389,
+  "db": -5.0
+ },
+ {
+  "moment": 12.62,
+  "sound": "pop-small-in",
+  "start": 12.61,
+  "db": -7.0
+ },
+ {
+  "moment": 12.69,
+  "sound": "pop-small-in",
+  "start": 12.68,
+  "db": -7.0
+ },
+ {
+  "moment": 12.76,
+  "sound": "pop-small-in",
+  "start": 12.75,
+  "db": -7.0
+ },
+ {
+  "moment": 12.83,
+  "sound": "pop-small-in",
+  "start": 12.82,
+  "db": -7.0
+ },
+ {
+  "moment": 12.9,
+  "sound": "pop-small-in",
+  "start": 12.89,
+  "db": -7.0
+ },
+ {
+  "moment": 12.97,
+  "sound": "pop-small-in",
+  "start": 12.96,
+  "db": -7.0
+ },
+ {
+  "moment": 13.04,
+  "sound": "pop-small-in",
+  "start": 13.03,
+  "db": -7.0
+ },
+ {
+  "moment": 13.11,
+  "sound": "pop-small-in",
+  "start": 13.1,
+  "db": -7.0
+ },
+ {
+  "moment": 13.18,
+  "sound": "pop-small-in",
+  "start": 13.17,
+  "db": -7.0
+ },
+ {
+  "moment": 13.25,
+  "sound": "pop-small-in",
+  "start": 13.24,
+  "db": -7.0
+ },
+ {
+  "moment": 14.4,
+  "sound": "pop-medium-in",
+  "start": 14.389,
+  "db": -5.0
+ },
+ {
+  "moment": 14.5,
+  "sound": "notification-error-soft",
+  "start": 14.5,
+  "db": -8.0
+ },
+ {
+  "moment": 15.3,
+  "sound": "whoosh-fast-soft",
+  "start": 15.201,
+  "db": -5.0
+ },
+ {
+  "moment": 16.3,
+  "sound": "digital-scan-clear",
+  "start": 16.3,
+  "db": -5.0
+ },
+ {
+  "moment": 17.3,
+  "sound": "digital-scan-clear",
+  "start": 17.3,
+  "db": -8.0
+ },
+ {
+  "moment": 18.3,
+  "sound": "digital-scan-clear",
+  "start": 18.3,
+  "db": -10.0
+ },
+ {
+  "moment": 16.45,
+  "sound": "pop-small-in",
+  "start": 16.44,
+  "db": -5.0
+ },
+ {
+  "moment": 16.7,
+  "sound": "pop-small-in",
+  "start": 16.69,
+  "db": -5.0
+ },
+ {
+  "moment": 19.8,
+  "sound": "whoosh-medium-soft",
+  "start": 19.571,
+  "db": -5.0
+ },
+ {
+  "moment": 23.05,
+  "sound": "whoosh-medium-soft",
+  "start": 22.821,
+  "db": -5.0
+ },
+ {
+  "moment": 25.1,
+  "sound": "whoosh-medium-soft",
+  "start": 24.871,
+  "db": -5.0
+ },
+ {
+  "moment": 19.8,
+  "sound": "digital-glitch-clear",
+  "start": 19.782,
+  "db": -8.0
+ },
+ {
+  "moment": 23.0,
+  "sound": "move-spring",
+  "start": 23.0,
+  "db": -10.0
+ },
+ {
+  "moment": 25.1,
+  "sound": "notification-success-soft",
+  "start": 25.1,
+  "db": -9.0
+ },
+ {
+  "moment": 27.35,
+  "sound": "pop-medium-in",
+  "start": 27.339,
+  "db": -5.0
+ },
+ {
+  "moment": 28.65,
+  "sound": "impact-medium-soft",
+  "start": 28.637,
+  "db": -6.0
+ },
+ {
+  "moment": 28.7,
+  "sound": "notification-failure-knock",
+  "start": 28.7,
+  "db": -6.0
+ },
+ {
+  "moment": 30.85,
+  "sound": "pop-small-in",
+  "start": 30.84,
+  "db": -5.0
+ },
+ {
+  "moment": 32.7,
+  "sound": "appear-poof",
+  "start": 32.674,
+  "db": -6.0
+ },
+ {
+  "moment": 33.6,
+  "sound": "impact-deep-hard",
+  "start": 33.59,
+  "db": -10.0
+ },
+ {
+  "moment": 35.7,
+  "sound": "whoosh-medium-soft",
+  "start": 35.471,
+  "db": -5.0
+ },
+ {
+  "moment": 36.65,
+  "sound": "pop-small-in",
+  "start": 36.64,
+  "db": -5.0
+ },
+ {
+  "moment": 36.7,
+  "sound": "digital-denied",
+  "start": 36.7,
+  "db": -10.0
+ },
+ {
+  "moment": 41.9,
+  "sound": "zip-in-medium",
+  "start": 41.667,
+  "db": -6.0
+ },
+ {
+  "moment": 41.95,
+  "sound": "impact-light-firm",
+  "start": 41.939,
+  "db": -5.0
+ },
+ {
+  "moment": 42.0,
+  "sound": "shimmer-short-bright",
+  "start": 41.987,
+  "db": -6.0
+ },
+ {
+  "moment": 42.65,
+  "sound": "pop-medium-in",
+  "start": 42.639,
+  "db": -5.0
+ },
+ {
+  "moment": 45.25,
+  "sound": "notification-success-soft",
+  "start": 45.25,
+  "db": -6.0
+ },
+ {
+  "moment": 47.55,
+  "sound": "notification-success-soft",
+  "start": 47.55,
+  "db": -6.0
+ },
+ {
+  "moment": 49.45,
+  "sound": "notification-error-soft",
+  "start": 49.45,
+  "db": -6.0
+ },
+ {
+  "moment": 52.2,
+  "sound": "whoosh-slow-soft",
+  "start": 51.748,
+  "db": -5.0
+ },
+ {
+  "moment": 52.35,
+  "sound": "notification-message-in-soft",
+  "start": 52.304,
+  "db": -6.0
+ },
+ {
+  "moment": 52.0,
+  "sound": "tone-step-3",
+  "start": 52.0,
+  "db": -8.0
+ },
+ {
+  "moment": 55.1,
+  "sound": "whoosh-medium-soft",
+  "start": 54.871,
+  "db": -5.0
+ },
+ {
+  "moment": 54.95,
+  "sound": "pop-small-in",
+  "start": 54.94,
+  "db": -5.0
+ },
+ {
+  "moment": 58.65,
+  "sound": "pop-small-in",
+  "start": 58.64,
+  "db": -3.0
+ },
+ {
+  "moment": 60.65,
+  "sound": "pop-small-in",
+  "start": 60.64,
+  "db": -3.0
+ },
+ {
+  "moment": 58.7,
+  "sound": "shimmer-short-soft",
+  "start": 58.688,
+  "db": -5.0
+ },
+ {
+  "moment": 60.7,
+  "sound": "shimmer-short-soft",
+  "start": 60.688,
+  "db": -8.0
+ },
+ {
+  "moment": 63.3,
+  "sound": "move-zoom-in",
+  "start": 62.811,
+  "db": -6.0
+ },
+ {
+  "moment": 63.1,
+  "sound": "cinematic-drum-big",
+  "start": 63.089,
+  "db": -13.0
+ },
+ {
+  "moment": 63.35,
+  "sound": "digital-decrypt",
+  "start": 62.691,
+  "db": -9.0
+ },
+ {
+  "moment": 65.6,
+  "sound": "whoosh-medium-soft",
+  "start": 65.371,
+  "db": -7.0
+ },
+ {
+  "moment": 66.35,
+  "sound": "pop-small-in",
+  "start": 66.34,
+  "db": -5.0
+ },
+ {
+  "moment": 66.55,
+  "sound": "pop-small-in",
+  "start": 66.54,
+  "db": -5.0
+ },
+ {
+  "moment": 66.75,
+  "sound": "pop-small-in",
+  "start": 66.74,
+  "db": -5.0
+ },
+ {
+  "moment": 68.8,
+  "sound": "click-mouse-medium",
+  "start": 68.791,
+  "db": -4.0
+ },
+ {
+  "moment": 69.6,
+  "sound": "whoosh-slow-soft",
+  "start": 69.148,
+  "db": -5.0
+ },
+ {
+  "moment": 70.1,
+  "sound": "keyboard-typing-steady-medium",
+  "start": 70.1,
+  "db": -7.0
+ },
+ {
+  "moment": 71.65,
+  "sound": "keyboard-typing-steady-medium",
+  "start": 71.65,
+  "db": -7.0
+ },
+ {
+  "moment": 73.45,
+  "sound": "notification-message-out-soft",
+  "start": 73.389,
+  "db": -6.0
+ },
+ {
+  "moment": 75.45,
+  "sound": "notification-message-in-soft",
+  "start": 75.404,
+  "db": -6.0
+ },
+ {
+  "moment": 76.45,
+  "sound": "notification-message-out-soft",
+  "start": 76.389,
+  "db": -6.0
+ },
+ {
+  "moment": 77.65,
+  "sound": "notification-message-in-soft",
+  "start": 77.604,
+  "db": -6.0
+ },
+ {
+  "moment": 78.45,
+  "sound": "notification-success-chime",
+  "start": 78.45,
+  "db": -6.0
+ },
+ {
+  "moment": 78.65,
+  "sound": "money-register",
+  "start": 78.557,
+  "db": -7.0
+ },
+ {
+  "moment": 81.6,
+  "sound": "whoosh-medium-soft",
+  "start": 81.371,
+  "db": -5.0
+ },
+ {
+  "moment": 81.8,
+  "sound": "data-countup-medium",
+  "start": 81.8,
+  "db": -5.0
+ },
+ {
+  "moment": 83.0,
+  "sound": "data-number-land",
+  "start": 82.989,
+  "db": -5.0
+ },
+ {
+  "moment": 84.9,
+  "sound": "whoosh-medium-soft",
+  "start": 84.671,
+  "db": -5.0
+ },
+ {
+  "moment": 86.5,
+  "sound": "whoosh-slow-soft",
+  "start": 86.048,
+  "db": -7.0
+ },
+ {
+  "moment": 87.4,
+  "sound": "impact-light-firm",
+  "start": 87.389,
+  "db": -5.0
+ },
+ {
+  "moment": 87.45,
+  "sound": "money-coin-drop",
+  "start": 87.44,
+  "db": -9.0
+ },
+ {
+  "moment": 90.9,
+  "sound": "digital-process-clear",
+  "start": 90.829,
+  "db": -5.0
+ },
+ {
+  "moment": 91.9,
+  "sound": "digital-process-clear",
+  "start": 91.829,
+  "db": -8.0
+ },
+ {
+  "moment": 93.25,
+  "sound": "pop-medium-in",
+  "start": 93.239,
+  "db": -3.0
+ },
+ {
+  "moment": 93.35,
+  "sound": "shimmer-short-soft",
+  "start": 93.338,
+  "db": -3.0
+ },
+ {
+  "moment": 98.3,
+  "sound": "data-countup-medium",
+  "start": 98.3,
+  "db": -5.0
+ },
+ {
+  "moment": 100.1,
+  "sound": "data-number-land",
+  "start": 100.089,
+  "db": -5.0
+ },
+ {
+  "moment": 101.2,
+  "sound": "whoosh-slow-soft",
+  "start": 100.748,
+  "db": -5.0
+ },
+ {
+  "moment": 101.9,
+  "sound": "notification-failure-knock",
+  "start": 101.9,
+  "db": -9.0
+ },
+ {
+  "moment": 104.45,
+  "sound": "pop-medium-in",
+  "start": 104.439,
+  "db": -3.0
+ },
+ {
+  "moment": 105.1,
+  "sound": "whoosh-medium-soft",
+  "start": 104.871,
+  "db": -5.0
+ },
+ {
+  "moment": 107.4,
+  "sound": "whoosh-slow-soft",
+  "start": 106.948,
+  "db": -5.0
+ },
+ {
+  "moment": 107.45,
+  "sound": "impact-medium-soft",
+  "start": 107.437,
+  "db": -6.0
+ },
+ {
+  "moment": 107.5,
+  "sound": "shimmer-medium-bright",
+  "start": 107.489,
+  "db": -8.0
+ },
+ {
+  "moment": 110.7,
+  "sound": "whoosh-medium-soft",
+  "start": 110.471,
+  "db": -5.0
+ },
+ {
+  "moment": 112.3,
+  "sound": "notification-message-in-soft",
+  "start": 112.254,
+  "db": -6.0
+ },
+ {
+  "moment": 112.9,
+  "sound": "notification-message-in-soft",
+  "start": 112.854,
+  "db": -6.0
+ },
+ {
+  "moment": 113.5,
+  "sound": "notification-message-in-soft",
+  "start": 113.454,
+  "db": -6.0
+ },
+ {
+  "moment": 114.3,
+  "sound": "click-tap-medium",
+  "start": 114.291,
+  "db": -4.0
+ },
+ {
+  "moment": 114.47,
+  "sound": "click-tap-medium",
+  "start": 114.458,
+  "db": -4.0
+ },
+ {
+  "moment": 114.63,
+  "sound": "click-tap-medium",
+  "start": 114.624,
+  "db": -4.0
+ },
+ {
+  "moment": 114.8,
+  "sound": "click-tap-medium",
+  "start": 114.791,
+  "db": -4.0
+ },
+ {
+  "moment": 114.75,
+  "sound": "impact-medium-soft",
+  "start": 114.737,
+  "db": -6.0
+ },
+ {
+  "moment": 114.8,
+  "sound": "shimmer-short-bright",
+  "start": 114.787,
+  "db": -8.0
+ },
+ {
+  "moment": 118.7,
+  "sound": "sting-warm-short",
+  "start": 118.593,
+  "db": -9.0
+ }
+]

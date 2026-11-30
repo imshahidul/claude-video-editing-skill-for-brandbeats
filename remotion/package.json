@@ -1,0 +1,4 @@
+{"name":"bbos-remotion-template","private":true,"type":"module",
+ "scripts":{"studio":"remotion studio src/index.ts","render":"node render.mjs","render:audio":"node render-audio.mjs","preview":"node preview.mjs"},
+ "dependencies":{"remotion":"4.0.548","@remotion/cli":"4.0.548","@remotion/bundler":"4.0.548","@remotion/renderer":"4.0.548","@remotion/fonts":"4.0.548","@remotion/transitions":"4.0.548","react":"^18","react-dom":"^18"},
+ "devDependencies":{"typescript":"^5","@types/react":"^18"}}

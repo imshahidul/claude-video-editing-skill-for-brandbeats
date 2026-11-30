@@ -1,0 +1,1814 @@
+{
+ "appear-materialise": {
+  "description": "Something materialising: particles gathering in and settling.",
+  "use_for": [
+   "An element appearing out of particles",
+   "A product or idea taking shape",
+   "Soft, magical entrances"
+  ],
+  "duration": 1.209,
+  "sync": {
+   "at": 0.026,
+   "meets": "action-start",
+   "how": "Start it as the element starts to appear; it settles at the end."
+  },
+  "timing": {
+   "audible_start": 0.026,
+   "onset": 0.12,
+   "peak": 0.967,
+   "body_end": 1.145,
+   "audible_end": 1.201
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Change the rate a little to fit the animation's length."
+  }
+ },
+ "appear-poof": {
+  "description": "A poof: something vanishing in a puff of smoke, a few glints as it clears.",
+  "use_for": [
+   "Something vanishing, magically",
+   "An icon or problem disappearing",
+   "A quick change of scene"
+  ],
+  "duration": 0.62,
+  "sync": {
+   "at": 0.026,
+   "meets": "instant",
+   "how": "Sync point on the frame it vanishes in its puff."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.026,
+   "body_end": 0.332,
+   "audible_end": 0.583
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Change the rate a little to fit the animation's length."
+  }
+ },
+ "cinematic-drum-big": {
+  "description": "A giant drum struck hard: the crack of the stick and a big, deep boom.",
+  "use_for": [
+   "Title slams and trailer beats",
+   "A logo or product landing with force",
+   "Dramatic reveals",
+   "Big moments: a title, a reveal, a turning point"
+  ],
+  "duration": 2.178,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Sync point on the frame of the hit: the title landing, the cut, the reveal. Let the hall ring out."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 1.274,
+   "audible_end": 1.914
+  },
+  "under_voiceover_db": -8,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.15
+   ],
+   "notes": "Slower sounds bigger and deeper; faster tighter. To shorten one, fade its tail over 500 ms or more."
+  }
+ },
+ "click-button-medium": {
+  "description": "A clean, crisp button click.",
+  "use_for": [
+   "Pressing on-screen buttons",
+   "Submitting a form",
+   "Confirming a choice"
+  ],
+  "duration": 0.017,
+  "sync": {
+   "at": 0.009,
+   "meets": "instant",
+   "how": "Put the sync point on the frame the press lands."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.009,
+   "body_end": 0.014,
+   "audible_end": 0.017
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch a little: faster sounds lighter, slower heavier."
+  }
+ },
+ "click-mouse-medium": {
+  "description": "A natural mouse click: the press and its release.",
+  "use_for": [
+   "Mouse clicks in software demos",
+   "A cursor clicking a link or button",
+   "Selecting text or an item"
+  ],
+  "duration": 0.092,
+  "sync": {
+   "at": 0.009,
+   "meets": "instant",
+   "how": "Put the sync point on the frame the cursor clicks (when the button dips); the release follows on its own."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.009,
+   "body_end": 0.088,
+   "audible_end": 0.091
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch a little: faster sounds lighter, slower heavier."
+  }
+ },
+ "click-tap-medium": {
+  "description": "A clear tap on a screen, with a faint glassy tick.",
+  "use_for": [
+   "Touchscreen taps in app demos",
+   "A finger tapping a card or tile",
+   "Selecting an item on a phone screen"
+  ],
+  "duration": 0.022,
+  "sync": {
+   "at": 0.009,
+   "meets": "instant",
+   "how": "Put the sync point on the frame the press lands."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.009,
+   "body_end": 0.016,
+   "audible_end": 0.021
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch a little: faster sounds lighter, slower heavier."
+  }
+ },
+ "click-toggle-on-medium": {
+  "description": "A switch flipping on: tick, then a bright snap above it.",
+  "use_for": [
+   "Turning a setting or feature on",
+   "A switch or checkbox becoming active",
+   "Enabling, unlocking, starting"
+  ],
+  "duration": 0.034,
+  "sync": {
+   "at": 0.025,
+   "meets": "instant",
+   "how": "Put the sync point on the frame the press lands."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.025,
+   "body_end": 0.031,
+   "audible_end": 0.033
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch a little: faster sounds lighter, slower heavier."
+  }
+ },
+ "data-bar-grow": {
+  "description": "A quick upward swish that lands on a tick: a bar growing to its value.",
+  "use_for": [
+   "A bar in a chart growing",
+   "A level meter rising",
+   "A value being set"
+  ],
+  "duration": 0.35,
+  "sync": {
+   "at": 0.328,
+   "meets": "arrival",
+   "how": "Put the tick (near the end) on the frame the bar arrives; the swish leads in before it."
+  },
+  "timing": {
+   "audible_start": 0.002,
+   "onset": 0.026,
+   "peak": 0.328,
+   "body_end": 0.337,
+   "audible_end": 0.345
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes only."
+  }
+ },
+ "data-chart-reveal": {
+  "description": "A soft swell with a few glints: a chart appearing.",
+  "use_for": [
+   "A chart or graph appearing",
+   "A dashboard revealing",
+   "A set of results arriving"
+  ],
+  "duration": 0.833,
+  "sync": {
+   "at": 0.007,
+   "meets": "action-start",
+   "how": "Start it with the reveal."
+  },
+  "timing": {
+   "audible_start": 0.007,
+   "onset": 0.074,
+   "peak": 0.439,
+   "body_end": 0.769,
+   "audible_end": 0.82
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes only."
+  }
+ },
+ "data-countup-medium": {
+  "description": "A count-up of about 1.2 seconds: ticks that speed up and settle.",
+  "use_for": [
+   "A statistic counting up to its value",
+   "A percentage climbing",
+   "A price or total adding up"
+  ],
+  "duration": 1.222,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start it with the count-up and match its length; the ticks ease in and out like the number. Put a number-land at the end."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.496,
+   "body_end": 1.214,
+   "audible_end": 1.219
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Pick the nearest length, then adjust the rate a little to fit."
+  }
+ },
+ "data-countup-short": {
+  "description": "A short count-up: ticks that speed up and settle, about 0.6 seconds.",
+  "use_for": [
+   "A statistic counting up to its value",
+   "A percentage climbing",
+   "A price or total adding up"
+  ],
+  "duration": 0.621,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start it with the count-up and match its length; the ticks ease in and out like the number. Put a number-land at the end."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.31,
+   "body_end": 0.614,
+   "audible_end": 0.618
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Pick the nearest length, then adjust the rate a little to fit."
+  }
+ },
+ "data-decrease-medium": {
+  "description": "A count-down of about 1.2 seconds: a value easing down.",
+  "use_for": [
+   "A cost, price or time coming down",
+   "Risks, errors or waste falling",
+   "Counting down to zero"
+  ],
+  "duration": 1.221,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start it with the count-down and match its length; the ticks ease in and out like the number. Put a number-land at the end if the final figure matters."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.396,
+   "body_end": 1.214,
+   "audible_end": 1.218
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Pick the nearest length, then adjust the rate a little to fit."
+  }
+ },
+ "data-number-land": {
+  "description": "A woody knock with a small, bright ping: a number landing.",
+  "use_for": [
+   "The final number of a count-up landing",
+   "A key figure appearing",
+   "A result confirmed"
+  ],
+  "duration": 0.233,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Sync point on the frame the final number appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.091,
+   "audible_end": 0.215
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes only."
+  }
+ },
+ "digital-decrypt": {
+  "description": "Decrypted: a scramble slowing and resolving into a clean, rising chime.",
+  "use_for": [
+   "Decrypted, unlocked, access granted",
+   "A password cracked or a code solved",
+   "Data made safe"
+  ],
+  "duration": 1.262,
+  "sync": {
+   "at": 0.659,
+   "meets": "instant",
+   "how": "Put the chime (about 0.66 s in, after the scramble) on the frame it unlocks."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.768,
+   "body_end": 1.24,
+   "audible_end": 1.261
+  },
+  "under_voiceover_db": -4,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes are fine."
+  }
+ },
+ "digital-denied": {
+  "description": "Access denied: two short, low buzzes.",
+  "use_for": [
+   "Access denied, a wrong password, a blocked action",
+   "A security block or firewall",
+   "A rejected payment or login"
+  ],
+  "duration": 0.35,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Start it with the glitch or the moment it happens; trim or fade to fit."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.022,
+   "body_end": 0.341,
+   "audible_end": 0.346
+  },
+  "under_voiceover_db": -4,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes are fine."
+  }
+ },
+ "digital-glitch-clear": {
+  "description": "A crisp little glitch, stepping in pitch.",
+  "use_for": [
+   "A digital error or interference",
+   "A screen or text glitching",
+   "Switching between digital states"
+  ],
+  "duration": 0.24,
+  "sync": {
+   "at": 0.018,
+   "meets": "instant",
+   "how": "Sync point on the frame it happens."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.018,
+   "body_end": 0.238,
+   "audible_end": 0.24
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch; small changes are fine."
+  }
+ },
+ "digital-power-down": {
+  "description": "A device powering down: a click, then its hum sinking away.",
+  "use_for": [
+   "A device or screen switching off",
+   "Shutting down, ending a session",
+   "Losing power, running out"
+  ],
+  "duration": 0.882,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Start it with the glitch or the moment it happens; trim or fade to fit."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.528,
+   "audible_end": 0.844
+  },
+  "under_voiceover_db": -4,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Small rate changes are fine."
+  }
+ },
+ "digital-process-clear": {
+  "description": "Busy processing: a bright, steady run of pips.",
+  "use_for": [
+   "Something loading or computing",
+   "Data being processed",
+   "AI or automation at work"
+  ],
+  "duration": 1.098,
+  "sync": {
+   "at": 0.071,
+   "meets": "action-start",
+   "how": "Start it with the process; fade or trim to its length."
+  },
+  "timing": {
+   "audible_start": 0.071,
+   "onset": 0.072,
+   "peak": 0.625,
+   "body_end": 1.021,
+   "audible_end": 1.096
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Loop the middle of a process run for longer processes, with a short crossfade."
+  }
+ },
+ "digital-scan-clear": {
+  "description": "A clean scan: a defined tone gliding up, pulsing.",
+  "use_for": [
+   "Scanning a document, face or code",
+   "A progress sweep or a search",
+   "Analysing or reading data"
+  ],
+  "duration": 0.837,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start it with the process; fade or trim to its length."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0.011,
+   "peak": 0.601,
+   "body_end": 0.809,
+   "audible_end": 0.83
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.15
+   ],
+   "notes": "Rate changes shift the pitch; small changes are fine."
+  }
+ },
+ "foley-glass-touch": {
+  "description": "A glass clink that rings out.",
+  "use_for": [
+   "Glasses and bottles",
+   "Glass screens and panels",
+   "A toast or a clink of success",
+   "Something being touched, tapped or set down"
+  ],
+  "duration": 0.47,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Sync point on the frame of contact."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.215,
+   "audible_end": 0.425
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.12
+   ],
+   "notes": "Small rate changes only: the material's pitch moves with them."
+  }
+ },
+ "foley-paper-touch": {
+  "description": "A sheet of paper handled: a quick crinkle and rustle.",
+  "use_for": [
+   "Documents, letters and invoices appearing",
+   "Pages turning or notes being handled",
+   "Paperwork and forms",
+   "Something being touched, tapped or set down"
+  ],
+  "duration": 0.31,
+  "sync": {
+   "at": 0.022,
+   "meets": "instant",
+   "how": "Sync point on the frame of contact."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.022,
+   "body_end": 0.166,
+   "audible_end": 0.272
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.12
+   ],
+   "notes": "Small rate changes only: the material's pitch moves with them."
+  }
+ },
+ "impact-deep-hard": {
+  "description": "A deep, hard hit: a crisp crack over a heavy, rumbling low end.",
+  "use_for": [
+   "Big, weighty landings with real bass",
+   "A title or object slamming down",
+   "Moments that need to be felt",
+   "Crisp, confident landings"
+  ],
+  "duration": 1.205,
+  "sync": {
+   "at": 0.01,
+   "meets": "instant",
+   "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.299,
+   "audible_end": 0.846
+  },
+  "under_voiceover_db": -7,
+  "adapt": {
+   "rate": [
+    0.92,
+    1.1
+   ],
+   "notes": "Small rate changes only: faster sounds lighter and slower heavier, so for a different weight use the next weight instead."
+  }
+ },
+ "impact-light-firm": {
+  "description": "A light wooden tap: a small object set down on a table.",
+  "use_for": [
+   "Small elements landing or snapping into place",
+   "Icons dropping into a grid",
+   "Labels and tags settling",
+   "Natural, everyday landings"
+  ],
+  "duration": 0.099,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.052,
+   "audible_end": 0.077
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.92,
+    1.1
+   ],
+   "notes": "Small rate changes only: faster sounds lighter and slower heavier, so for a different weight use the next weight instead."
+  }
+ },
+ "impact-medium-soft": {
+  "description": "A soft, padded thud: something landing on fabric.",
+  "use_for": [
+   "Cards and panels landing",
+   "Objects dropping into frame",
+   "A title setting into place",
+   "Gentle, friendly landings"
+  ],
+  "duration": 0.21,
+  "sync": {
+   "at": 0.013,
+   "meets": "instant",
+   "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.013,
+   "body_end": 0.091,
+   "audible_end": 0.171
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.92,
+    1.1
+   ],
+   "notes": "Small rate changes only: faster sounds lighter and slower heavier, so for a different weight use the next weight instead."
+  }
+ },
+ "keyboard-typing-steady-medium": {
+  "description": "Steady typing, about a short phrase.",
+  "use_for": [
+   "Text being typed into a field or document",
+   "Typing that lasts about 1.6 seconds",
+   "Calm, deliberate typing: forms, documents"
+  ],
+  "duration": 1.532,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start the run so its onset (timing.onset) meets the first character; it doesn't need to match every character exactly, only the rhythm."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.22,
+   "body_end": 1.472,
+   "audible_end": 1.531
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.1
+   ],
+   "notes": "To cover longer text, chain runs with a short gap, or loop a medium run; fade the end out over the last 50 ms."
+  }
+ },
+ "money-coin-drop": {
+  "description": "A coin dropped on a table: it rings, bounces and rattles flat.",
+  "use_for": [
+   "A saving or a small payment",
+   "Tips, change, a coin of the realm",
+   "One coin landing on a graph or pile"
+  ],
+  "duration": 0.681,
+  "sync": {
+   "at": 0.01,
+   "meets": "instant",
+   "how": "Sync point on the frame the coin lands."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.527,
+   "audible_end": 0.668
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.12
+   ],
+   "notes": "Small rate changes only: the coins' pitch moves with the rate."
+  }
+ },
+ "money-register": {
+  "description": "A cash register: a key, the bell's ching and the drawer sliding open.",
+  "use_for": [
+   "A sale made, revenue in",
+   "Ka-ching: profit, pricing and offers",
+   "Shops and retail"
+  ],
+  "duration": 0.912,
+  "sync": {
+   "at": 0.093,
+   "meets": "instant",
+   "how": "Put the bell (about 0.09 s in, after the key press) on the frame the price or total appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.549,
+   "audible_end": 0.897
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.12
+   ],
+   "notes": "Small rate changes only: the bell's pitch moves with the rate."
+  }
+ },
+ "move-spin": {
+  "description": "Something spinning fast, whirring up and winding down.",
+  "use_for": [
+   "A logo, icon or wheel spinning",
+   "Loading and refreshing",
+   "A coin or a globe turning"
+  ],
+  "duration": 1.138,
+  "sync": {
+   "at": 0.007,
+   "meets": "action-start",
+   "how": "Start it with the move."
+  },
+  "timing": {
+   "audible_start": 0.007,
+   "onset": 0.044,
+   "peak": 0.449,
+   "body_end": 1.109,
+   "audible_end": 1.131
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Change the rate to fit the move's length."
+  }
+ },
+ "move-spring": {
+  "description": "A coiled spring flicked: a wobbling boing.",
+  "use_for": [
+   "Something springing up or popping out",
+   "Playful, cartoon moments",
+   "A jack-in-the-box reveal"
+  ],
+  "duration": 0.899,
+  "sync": {
+   "at": 0,
+   "meets": "action-start",
+   "how": "Start it with the move."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.437,
+   "audible_end": 0.874
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Change the rate to fit the move's length."
+  }
+ },
+ "move-zoom-in": {
+  "description": "Zooming in: air rushing nearer and rising to the moment it arrives.",
+  "use_for": [
+   "Zooming into a detail or a screen",
+   "Pushing in on a scene",
+   "Focusing on one thing"
+  ],
+  "duration": 0.566,
+  "sync": {
+   "at": 0.489,
+   "meets": "arrival",
+   "how": "Put its end (the sync point) on the frame the zoom lands."
+  },
+  "timing": {
+   "audible_start": 0.034,
+   "onset": 0.184,
+   "peak": 0.489,
+   "body_end": 0.556,
+   "audible_end": 0.563
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "Change the rate to fit the move's length."
+  }
+ },
+ "notification-error-soft": {
+  "description": "A soft, falling two-note marimba: something's not right, gently.",
+  "use_for": [
+   "A failed action or a wrong input",
+   "A cross or warning icon",
+   "Something that needs fixing"
+  ],
+  "duration": 0.567,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame the notification, tick or message appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.133,
+   "body_end": 0.33,
+   "audible_end": 0.528
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "notification-failure-knock": {
+  "description": "Two wooden knocks, the second lower: nope.",
+  "use_for": [
+   "A wrong answer, a mistake or a failed attempt",
+   "A cross, a warning or something that didn't work",
+   "Before and after: the 'before' moment"
+  ],
+  "duration": 0.318,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame the tick, cross or result appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.151,
+   "body_end": 0.188,
+   "audible_end": 0.285
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "notification-message-in-soft": {
+  "description": "A little bubble and a warm note: a new message.",
+  "use_for": [
+   "A message or email arriving",
+   "A chat bubble appearing",
+   "A new notification on a phone"
+  ],
+  "duration": 0.423,
+  "sync": {
+   "at": 0.046,
+   "meets": "instant",
+   "how": "Sync point on the frame the notification, tick or message appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0.046,
+   "peak": 0.061,
+   "body_end": 0.235,
+   "audible_end": 0.387
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "notification-message-out-soft": {
+  "description": "A soft puff of air with a small note: sent.",
+  "use_for": [
+   "A message or email being sent",
+   "Sharing or posting",
+   "Something flying off to someone"
+  ],
+  "duration": 0.283,
+  "sync": {
+   "at": 0.061,
+   "meets": "instant",
+   "how": "Sync point on the frame the notification, tick or message appears."
+  },
+  "timing": {
+   "audible_start": 0.004,
+   "onset": 0.061,
+   "peak": 0.075,
+   "body_end": 0.171,
+   "audible_end": 0.259
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "notification-success-chime": {
+  "description": "Two bells rising a fifth: a clear, bright success.",
+  "use_for": [
+   "A task done, a goal reached, a right answer",
+   "A tick, a badge or a reward appearing",
+   "Positive results and progress"
+  ],
+  "duration": 0.963,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame the tick, cross or result appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.121,
+   "body_end": 0.505,
+   "audible_end": 0.886
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "notification-success-soft": {
+  "description": "A warm, rising three-note marimba arpeggio: done.",
+  "use_for": [
+   "A task completed or a form submitted",
+   "A tick or checkmark appearing",
+   "Goals reached, positive results"
+  ],
+  "duration": 0.53,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame the notification, tick or message appears."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.012,
+   "body_end": 0.305,
+   "audible_end": 0.486
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes."
+  }
+ },
+ "phone-vibrate-table": {
+  "description": "A phone vibrating on a table, twice: a buzzing rattle.",
+  "use_for": [
+   "A message or call arriving on a phone",
+   "Notifications piling up",
+   "A phone on a desk in a scene"
+  ],
+  "duration": 1.116,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame the phone lights up or rings."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.264,
+   "body_end": 1.101,
+   "audible_end": 1.113
+  },
+  "under_voiceover_db": -4,
+  "adapt": {
+   "rate": [
+    0.92,
+    1.08
+   ],
+   "notes": "Small rate changes only."
+  }
+ },
+ "pop-medium-in": {
+  "description": "A round, friendly pop that lifts into place.",
+  "use_for": [
+   "Elements appearing or scaling up into view",
+   "Icons, badges and stickers popping in",
+   "Points on a chart appearing",
+   "Cards, buttons and labels"
+  ],
+  "duration": 0.06,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Put the sync point where the element reaches full size (pop in, bubble) or where it vanishes (pop out). For a scale-up with overshoot, the sync point at the peak of the overshoot."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.034,
+   "audible_end": 0.057
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.25
+   ],
+   "notes": "Rate changes shift the pitch: a little faster for a smaller element, a little slower for a bigger one."
+  }
+ },
+ "pop-small-in": {
+  "description": "A tiny, bright pop that lifts as it appears.",
+  "use_for": [
+   "Elements appearing or scaling up into view",
+   "Icons, badges and stickers popping in",
+   "Points on a chart appearing",
+   "Small elements: dots, icons, badges"
+  ],
+  "duration": 0.04,
+  "sync": {
+   "at": 0.01,
+   "meets": "instant",
+   "how": "Put the sync point where the element reaches full size (pop in, bubble) or where it vanishes (pop out). For a scale-up with overshoot, the sync point at the peak of the overshoot."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.01,
+   "body_end": 0.025,
+   "audible_end": 0.038
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.25
+   ],
+   "notes": "Rate changes shift the pitch: a little faster for a smaller element, a little slower for a bigger one."
+  }
+ },
+ "pop-small-out": {
+  "description": "A tiny, soft pop that drops away.",
+  "use_for": [
+   "Elements disappearing or scaling down",
+   "Closing or dismissing something",
+   "Removing an item from a list",
+   "Small elements: dots, icons, badges"
+  ],
+  "duration": 0.051,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Put the sync point where the element reaches full size (pop in, bubble) or where it vanishes (pop out). For a scale-up with overshoot, the sync point at the peak of the overshoot."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.03,
+   "audible_end": 0.049
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.25
+   ],
+   "notes": "Rate changes shift the pitch: a little faster for a smaller element, a little slower for a bigger one."
+  }
+ },
+ "reverse-whoosh-medium-soft": {
+  "description": "A soft reverse whoosh: air drawn in, building to a sudden stop.",
+  "use_for": [
+   "Something collapsing or shrinking into a point",
+   "The build into a hard cut, a hit or a reveal",
+   "An element pulled back into a button or icon",
+   "A quick suck-in transition"
+  ],
+  "duration": 0.861,
+  "sync": {
+   "at": 0.679,
+   "meets": "arrival",
+   "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment − sync.at."
+  },
+  "timing": {
+   "audible_start": 0.076,
+   "onset": 0.367,
+   "peak": 0.679,
+   "body_end": 0.706,
+   "audible_end": 0.839
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.15
+   ],
+   "notes": "For other lengths, pick the nearest one and trim its quiet start rather than changing the rate."
+  }
+ },
+ "reverse-whoosh-short-soft": {
+  "description": "A short soft reverse whoosh: air drawn in, building to a sudden stop.",
+  "use_for": [
+   "Something collapsing or shrinking into a point",
+   "The build into a hard cut, a hit or a reveal",
+   "An element pulled back into a button or icon",
+   "A quick suck-in transition"
+  ],
+  "duration": 0.509,
+  "sync": {
+   "at": 0.336,
+   "meets": "arrival",
+   "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment − sync.at."
+  },
+  "timing": {
+   "audible_start": 0.048,
+   "onset": 0.183,
+   "peak": 0.336,
+   "body_end": 0.355,
+   "audible_end": 0.486
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.15
+   ],
+   "notes": "For other lengths, pick the nearest one and trim its quiet start rather than changing the rate."
+  }
+ },
+ "riser-1s-soft": {
+  "description": "A 1-second soft, airy rise that builds to its peak at the end.",
+  "use_for": [
+   "Building up to a reveal: a logo, a product, a big number",
+   "Leading into a new section",
+   "A short lift before something appears"
+  ],
+  "duration": 1.19,
+  "sync": {
+   "at": 0.982,
+   "meets": "arrival",
+   "how": "Place it so its end (the sync point) lands on the reveal: start = reveal − sync.at."
+  },
+  "timing": {
+   "audible_start": 0.08,
+   "onset": 0.485,
+   "peak": 0.982,
+   "body_end": 1.083,
+   "audible_end": 1.167
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.1
+   ],
+   "notes": "For other lengths, change the rate a little (its pitch moves with it), or take the next longer one and trim its quiet start (risers) or its quiet end (fallers)."
+  }
+ },
+ "riser-2s-soft": {
+  "description": "A 2-second soft, airy rise that builds to its peak at the end.",
+  "use_for": [
+   "Building up to a reveal: a logo, a product, a big number",
+   "Leading into a new section",
+   "A short lift before something appears"
+  ],
+  "duration": 2.189,
+  "sync": {
+   "at": 1.994,
+   "meets": "arrival",
+   "how": "Place it so its end (the sync point) lands on the reveal: start = reveal − sync.at."
+  },
+  "timing": {
+   "audible_start": 0.144,
+   "onset": 0.922,
+   "peak": 1.994,
+   "body_end": 2.082,
+   "audible_end": 2.165
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.9,
+    1.1
+   ],
+   "notes": "For other lengths, change the rate a little (its pitch moves with it), or take the next longer one and trim its quiet start (risers) or its quiet end (fallers)."
+  }
+ },
+ "shimmer-medium-bright": {
+  "description": "A shimmer: a bright cloud of glassy glints.",
+  "use_for": [
+   "Positive reveals: a result, a product, a logo",
+   "Elements lighting up or being highlighted",
+   "A quick highlight"
+  ],
+  "duration": 1.109,
+  "sync": {
+   "at": 0.011,
+   "meets": "instant",
+   "how": "Sync point near the start: put it on the frame the highlight or reveal appears; the shimmer trails after."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.578,
+   "audible_end": 1.07
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the glints. For a shorter shimmer, fade the end; for longer, use the next length."
+  }
+ },
+ "shimmer-short-bright": {
+  "description": "A short shimmer: a bright cloud of glassy glints.",
+  "use_for": [
+   "Positive reveals: a result, a product, a logo",
+   "Elements lighting up or being highlighted",
+   "A quick highlight"
+  ],
+  "duration": 0.511,
+  "sync": {
+   "at": 0.013,
+   "meets": "instant",
+   "how": "Sync point near the start: put it on the frame the highlight or reveal appears; the shimmer trails after."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.013,
+   "body_end": 0.287,
+   "audible_end": 0.467
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the glints. For a shorter shimmer, fade the end; for longer, use the next length."
+  }
+ },
+ "shimmer-short-soft": {
+  "description": "A short shimmer: a few soft, glassy glints that ring out gently.",
+  "use_for": [
+   "Gentle highlights: a feature, a benefit, a tick",
+   "Elements lighting up or being highlighted",
+   "A quick highlight"
+  ],
+  "duration": 0.478,
+  "sync": {
+   "at": 0.012,
+   "meets": "instant",
+   "how": "Sync point near the start: put it on the frame the highlight or reveal appears; the shimmer trails after."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.012,
+   "body_end": 0.2,
+   "audible_end": 0.431
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the glints. For a shorter shimmer, fade the end; for longer, use the next length."
+  }
+ },
+ "sting-warm-short": {
+  "description": "A warm marimba sting: a quick roll up into a rich, rounded chord.",
+  "use_for": [
+   "Friendly, human brands",
+   "A logo at the end of an explainer",
+   "Warm, reassuring endings",
+   "A logo that appears at once"
+  ],
+  "duration": 1.672,
+  "sync": {
+   "at": 0.107,
+   "meets": "instant",
+   "how": "Put the sync point (the hit) on the frame the logo appears or lands: start = that frame − sync.at. In a long sting the hit comes about a second in, after a lead-in, so the sound starts before the logo does."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.107,
+   "body_end": 0.809,
+   "audible_end": 1.517
+  },
+  "under_voiceover_db": -6,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the notes. To shorten one, fade its tail over 300 ms or more."
+  }
+ },
+ "swish-medium": {
+  "description": "A quick, clean swish through the air, with a little whistle.",
+  "use_for": [
+   "Text, icons or arrows flicked into place",
+   "Quick cuts, wipes and whip transitions",
+   "A line or pointer sweeping across"
+  ],
+  "duration": 0.201,
+  "sync": {
+   "at": 0.076,
+   "meets": "move-peak",
+   "how": "Put the sync point where the move is fastest: the middle of an ease-in-out move."
+  },
+  "timing": {
+   "audible_start": 0.003,
+   "onset": 0.022,
+   "peak": 0.076,
+   "body_end": 0.118,
+   "audible_end": 0.189
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a quicker or slower move, change the rate a little (its pitch moves with it); for a much longer move, use a whoosh."
+  }
+ },
+ "tone-step-1": {
+  "description": "Step 1 of 5: a soft marimba note (C), each one higher.",
+  "use_for": [
+   "Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+   "Bullet points and checklists building up",
+   "Icons or cards appearing in a row"
+  ],
+  "duration": 0.513,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame each item appears; use the steps in order."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.012,
+   "body_end": 0.252,
+   "audible_end": 0.469
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the note."
+  }
+ },
+ "tone-step-2": {
+  "description": "Step 2 of 5: a soft marimba note (E), each one higher.",
+  "use_for": [
+   "Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+   "Bullet points and checklists building up",
+   "Icons or cards appearing in a row"
+  ],
+  "duration": 0.445,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame each item appears; use the steps in order."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.227,
+   "audible_end": 0.406
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the note."
+  }
+ },
+ "tone-step-3": {
+  "description": "Step 3 of 5: a soft marimba note (G), each one higher.",
+  "use_for": [
+   "Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+   "Bullet points and checklists building up",
+   "Icons or cards appearing in a row"
+  ],
+  "duration": 0.403,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame each item appears; use the steps in order."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.206,
+   "audible_end": 0.364
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the note."
+  }
+ },
+ "tone-step-4": {
+  "description": "Step 4 of 5: a soft marimba note (A), each one higher.",
+  "use_for": [
+   "Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+   "Bullet points and checklists building up",
+   "Icons or cards appearing in a row"
+  ],
+  "duration": 0.372,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame each item appears; use the steps in order."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.176,
+   "audible_end": 0.335
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the note."
+  }
+ },
+ "tone-step-5": {
+  "description": "Step 5 of 5: a soft marimba note (C), each one higher.",
+  "use_for": [
+   "Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+   "Bullet points and checklists building up",
+   "Icons or cards appearing in a row"
+  ],
+  "duration": 0.347,
+  "sync": {
+   "at": 0,
+   "meets": "instant",
+   "how": "Sync point on the frame each item appears; use the steps in order."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.011,
+   "body_end": 0.169,
+   "audible_end": 0.309
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    1,
+    1
+   ],
+   "notes": "Don't change the rate: it detunes the note."
+  }
+ },
+ "transform-fill": {
+  "description": "Water filling a glass, its note rising as it fills.",
+  "use_for": [
+   "A container or bar filling up",
+   "Progress, capacity, a goal filling",
+   "Pouring a drink"
+  ],
+  "duration": 1.218,
+  "sync": {
+   "at": 0.003,
+   "meets": "action-start",
+   "how": "Start it with the change and match its length; it follows the change's progress from start to end."
+  },
+  "timing": {
+   "audible_start": 0.003,
+   "onset": 0.025,
+   "peak": 0.65,
+   "body_end": 1.182,
+   "audible_end": 1.208
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.8,
+    1.25
+   ],
+   "notes": "Change the rate to fit the change's length; beyond that, trim the end with a short fade."
+  }
+ },
+ "transform-grow": {
+  "description": "Something growing: a swell of air rising, with a stretching creak.",
+  "use_for": [
+   "A shape, icon or chart growing",
+   "Growth, progress, scaling up",
+   "A plant or an idea growing"
+  ],
+  "duration": 0.693,
+  "sync": {
+   "at": 0.003,
+   "meets": "action-start",
+   "how": "Start it with the change and match its length; it follows the change's progress from start to end."
+  },
+  "timing": {
+   "audible_start": 0.003,
+   "onset": 0.033,
+   "peak": 0.638,
+   "body_end": 0.679,
+   "audible_end": 0.689
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.8,
+    1.25
+   ],
+   "notes": "Change the rate to fit the change's length; beyond that, trim the end with a short fade."
+  }
+ },
+ "whoosh-fast-soft": {
+  "description": "A quick, gentle puff of air with a soft edge and no weight.",
+  "use_for": [
+   "Small icons or text sliding in",
+   "A line of text changing",
+   "Tooltips, chips and small UI panels moving",
+   "List items arriving one after another (at a lower gain)"
+  ],
+  "duration": 0.25,
+  "sync": {
+   "at": 0.099,
+   "meets": "move-peak",
+   "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+  },
+  "timing": {
+   "audible_start": 0.011,
+   "onset": 0.048,
+   "peak": 0.099,
+   "body_end": 0.178,
+   "audible_end": 0.238
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a move up to about 15% shorter or 20% longer, play it faster or slower (its pitch moves with it); beyond that, use the next speed. Adjust level with gain, but for a clearly softer or harder sound use the other intensity rather than a big gain change."
+  }
+ },
+ "whoosh-medium-soft": {
+  "description": "A smooth, gentle sweep of air that rises and fades without an edge.",
+  "use_for": [
+   "Panels sliding in",
+   "Gentle card reveals",
+   "Backgrounds shifting",
+   "Calm transitions between explainer scenes"
+  ],
+  "duration": 0.543,
+  "sync": {
+   "at": 0.229,
+   "meets": "move-peak",
+   "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+  },
+  "timing": {
+   "audible_start": 0.02,
+   "onset": 0.1,
+   "peak": 0.229,
+   "body_end": 0.375,
+   "audible_end": 0.506
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a move up to about 15% shorter or 20% longer, play it faster or slower (its pitch moves with it); beyond that, use the next speed. Adjust level with gain, but for a clearly softer or harder sound use the other intensity rather than a big gain change."
+  }
+ },
+ "whoosh-slow-medium": {
+  "description": "A slow, full sweep of air with a gentle swell and a long, settled tail.",
+  "use_for": [
+   "Large panels or maps sliding",
+   "Slow pans across a scene",
+   "Deliberate reveals"
+  ],
+  "duration": 1.002,
+  "sync": {
+   "at": 0.438,
+   "meets": "move-peak",
+   "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+  },
+  "timing": {
+   "audible_start": 0.047,
+   "onset": 0.24,
+   "peak": 0.438,
+   "body_end": 0.688,
+   "audible_end": 0.943
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a move up to about 15% shorter or 20% longer, play it faster or slower (its pitch moves with it); beyond that, use the next speed. Adjust level with gain, but for a clearly softer or harder sound use the other intensity rather than a big gain change."
+  }
+ },
+ "whoosh-slow-soft": {
+  "description": "A long, soft breath of air drifting past.",
+  "use_for": [
+   "Slow camera drifts",
+   "Large shapes moving gently",
+   "Soft moves between calm scenes"
+  ],
+  "duration": 1.049,
+  "sync": {
+   "at": 0.452,
+   "meets": "move-peak",
+   "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+  },
+  "timing": {
+   "audible_start": 0.048,
+   "onset": 0.205,
+   "peak": 0.452,
+   "body_end": 0.753,
+   "audible_end": 0.994
+  },
+  "under_voiceover_db": -2,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a move up to about 15% shorter or 20% longer, play it faster or slower (its pitch moves with it); beyond that, use the next speed. Adjust level with gain, but for a clearly softer or harder sound use the other intensity rather than a big gain change."
+  }
+ },
+ "writing-pen-tick": {
+  "description": "A pen on paper, ticking a box.",
+  "use_for": [
+   "A checkbox being ticked",
+   "A to-do list done",
+   "Approving something"
+  ],
+  "duration": 0.242,
+  "sync": {
+   "at": 0.155,
+   "meets": "instant",
+   "how": "Sync point on the frame the tick's upstroke finishes."
+  },
+  "timing": {
+   "audible_start": 0,
+   "onset": 0,
+   "peak": 0.155,
+   "body_end": 0.229,
+   "audible_end": 0.239
+  },
+  "under_voiceover_db": -1,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "For longer writing, chain two runs with a short gap; for shorter, fade the end at a gap between strokes."
+  }
+ },
+ "zip-in-medium": {
+  "description": "A quick zip in: rising to a stop.",
+  "use_for": [
+   "Icons, labels or badges zipping in and stopping",
+   "A line drawing to its end",
+   "Arrows reaching a target (add a light impact)"
+  ],
+  "duration": 0.349,
+  "sync": {
+   "at": 0.233,
+   "meets": "arrival",
+   "how": "Put the sync point (near the end) on the frame it arrives and stops: start = arrival − sync.at."
+  },
+  "timing": {
+   "audible_start": 0.009,
+   "onset": 0.089,
+   "peak": 0.233,
+   "body_end": 0.264,
+   "audible_end": 0.338
+  },
+  "under_voiceover_db": -3,
+  "adapt": {
+   "rate": [
+    0.85,
+    1.2
+   ],
+   "notes": "To fit a quicker or slower move, change the rate a little (its pitch moves with it); for a much longer move, use a whoosh."
+  }
+ }
+}

@@ -1,0 +1,894 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-bengali-500-normal.woff2);font-weight:500;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-bengali-600-normal.woff2);font-weight:600;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-bengali-700-normal.woff2);font-weight:700;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-bengali-800-normal.woff2);font-weight:800;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Anek;src:url(../../assets/fonts/anek-bangla-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Hind;src:url(../../assets/fonts/HindSiliguri-Regular.ttf);font-weight:400}
+@font-face{font-family:Hind;src:url(../../assets/fonts/HindSiliguri-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Hind;src:url(../../assets/fonts/HindSiliguri-Bold.ttf);font-weight:700}
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Serif;src:url(../../assets/fonts/instrument-serif-latin-400-normal.woff2);font-style:normal}
+@font-face{font-family:Serif;src:url(../../assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Mono;src:url(../../assets/fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Mono;src:url(../../assets/fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+:root{--paper:#F6F1EA;--ink:#1D1A17;--lime:#C8F03C;--lime2:#EAF9B8;--mut:#857E74;--line:#E7E0D4;--green:#16A34A;--red:#E5484D;--amber:#F59E0B;--violet:#5B4BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+body{font-family:Inter,Hind,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--paper)}
+#bg{position:absolute;inset:0}
+.blob{position:absolute;border-radius:50%;filter:blur(10px)}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:999;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.dark{background:radial-gradient(900px 900px at 50% 42%,#26301a 0%,#121610 55%,#0c0e0b 100%);color:#fff}
+.abs{position:absolute}
+.ctr{position:absolute;left:0;width:1080px;text-align:center}
+.h{font-family:Anek,Hind,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.18}
+.sub{font-family:Anek,Hind;font-weight:500;color:var(--mut)}
+.w{display:inline-block;white-space:pre}
+.mk{position:relative;display:inline-block;z-index:0}
+.mk>i{position:absolute;left:-.12em;right:-.12em;top:.12em;bottom:.02em;background:var(--lime);border-radius:.18em;z-index:-1;transform-origin:left center}
+.strike{position:relative;display:inline-block}
+.strike>b{position:absolute;left:-4%;width:108%;top:52%;height:.09em;background:var(--red);border-radius:9px;transform-origin:left center}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 40px 90px -24px rgba(70,58,25,.28),0 0 0 1.5px rgba(40,32,10,.05)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;font:600 30px Inter,Hind;background:#fff;box-shadow:0 14px 40px -12px rgba(70,58,25,.3),0 0 0 1.5px rgba(40,32,10,.05);white-space:nowrap}
+.pill.lime{background:var(--lime);color:var(--ink)}
+.pill.ink{background:var(--ink);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font:600 22px Inter,Hind;white-space:nowrap}
+.tile{display:grid;place-items:center;border-radius:28px;background:var(--lime);color:var(--ink)}
+.tile svg{width:56%;height:56%}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:Mono,monospace}
+.serif{font-family:Serif,serif}
+.row{display:flex;align-items:center}
+.lbl{font:600 22px Inter,Hind;color:var(--mut);letter-spacing:.04em}
+.ui{font-family:Inter,Hind}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--green);display:inline-block}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font:700 30px Inter,Hind;flex:none}
+.bar{border-radius:14px;background:var(--lime)}
+.mw{overflow:visible;height:0;flex:none}
+.cam{position:absolute;inset:0}
+img{display:block}
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="grain"></div></div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+const W=1080,H=1920,END=283.79;
+const tl=gsap.timeline({paused:true});const U=[];
+const stage=document.getElementById('stage');
+const q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, ex=x=>x>=1?1:1-Math.pow(2,-10*x);
+const prog=(t,a,d)=>cl((t-a)/d);
+const BN='০১২৩৪৫৬৭৮৯';const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const tk=n=>'৳'+bn(fmt(n));
+/* ---------- icons ---------- */
+const P={
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',
+chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/>',
+inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+truck:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+box:'<path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+users:'<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c0-3.8 2.9-6.5 6.5-6.5s6.5 2.7 6.5 6.5"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20c0-3-1.7-5.4-4.5-6.2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/>',
+pie:'<path d="M12 3v9h9A9 9 0 1112 3z"/><path d="M15 2.6A9 9 0 0121.4 9H15z"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+cart:'<path d="M2.5 4h2.5l2.2 11h11l2.3-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',
+card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+spark:'<path d="M12 2.5l2.2 6.8 7.3 2.7-7.3 2.7L12 21.5l-2.2-6.8L2.5 12l7.3-2.7z"/>',
+bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+store:'<path d="M3.5 9l2-5h13l2 5"/><path d="M3.5 9h17v1.5a2.8 2.8 0 01-5.6 0 2.8 2.8 0 01-5.8 0 2.8 2.8 0 01-5.6 0z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/>',
+mega:'<path d="M3 10v4h4l9 5V5L7 10z"/><path d="M19 9a4 4 0 010 6"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z"/>',
+fb:'<path d="M15 3h-2.5A4.5 4.5 0 008 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.7-3.5h-3.2V8a1 1 0 011-1H15z"/>',
+wa:'<path d="M4 20.5l1.4-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/><path d="M9 8.5c0 3.5 2.6 6.3 6 6.5l1-1.6-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2z"/>',
+eye:'<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+lock:'<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>',
+loop:'<path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+dice:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+hand:'<path d="M8 13V5.5a1.5 1.5 0 013 0V11M11 10V4a1.5 1.5 0 013 0v7M14 10.5V5.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 012.6-1.5L8 15"/>',
+arrowR:'<path d="M4 12h15M13 5l7 7-7 7"/>',
+up:'<path d="M12 20V5M5 11l7-7 7 7"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+shirt:'<path d="M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 01-8 0z"/>',
+cursor:'<path d="M4 3l7 18 2.5-7.5L21 11z"/>',
+book:'<path d="M4 4.5A1.5 1.5 0 015.5 3H20v16H5.5A1.5 1.5 0 004 20.5z"/><path d="M4 20.5A1.5 1.5 0 005.5 22H20v-3"/>',
+sheet:'<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18"/>'
+};
+const I=(n,s=40,sw)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}" ${sw?`style="stroke-width:${sw}"`:''}>${P[n]}</svg>`;
+const LOGO=(s=120,bg='#1D1A17',fg='#C8F03C')=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}"><rect width="100" height="100" rx="28" fill="${bg}"/><rect x="24" y="44" width="12" height="32" rx="6" fill="${fg}"/><rect x="44" y="30" width="12" height="46" rx="6" fill="${fg}"/><rect x="64" y="20" width="12" height="56" rx="6" fill="${fg}"/></svg>`;
+/* words + markers.  syntax: [[text]] = lime marker, ~~text~~ = strike  */
+function WD(str){
+  return str.replace(/\[\[(.+?)\]\]/g,(m,a)=>`<span class="w mk"><i></i>${a}</span>`)
+   .replace(/~~(.+?)~~/g,(m,a)=>`<span class="w strike">${a}<b></b></span>`)
+   .split(/(<span class="w (?:mk|strike)">.*?<\/span>)/).map(p=>p.startsWith('<span')?p+' ':p.split(' ').filter(Boolean).map(x=>`<span class="w">${x}</span>`).join(' ')).join(' ');
+}
+/* ---------- builders ---------- */
+function S(id,html,dark){const d=document.createElement('div');d.className='scene'+(dark?' dark':'');d.id=id;d.innerHTML=html;stage.insertBefore(d,q('#grain'));return d}
+function scene(el,t0,t1,o={}){
+  gsap.set(el,{autoAlpha:0});
+  const a=o.inD??.6;
+  if(t0<=0) tl.set(el,{autoAlpha:1},0);
+  else tl.fromTo(el,{autoAlpha:0,scale:o.inS??1.06,filter:'blur(16px)'},{autoAlpha:1,scale:1,filter:'blur(0px)',duration:a,ease:'power3.out',immediateRender:false},t0-.22);
+  if(t1<END-.1) tl.to(el,{autoAlpha:0,scale:o.outS??.94,filter:'blur(14px)',duration:.5,ease:'power2.in'},t1-.26);
+  const cam=q('.cam',el);
+  if(cam&&!o.noCam) tl.fromTo(cam,{scale:1},{scale:o.push??1.045,duration:t1-t0+.5,ease:'none',immediateRender:false},t0-.25);
+}
+function inn(els,t,from={y:50},d=.8,st=.07,ease='expo.out'){if(!els||(els.length===0))return;gsap.set(els,{opacity:0,...from});tl.to(els,{opacity:1,x:0,y:0,scale:1,rotation:0,filter:'blur(0px)',duration:d,ease,stagger:st},t)}
+function pop(els,t,st=.08,s=.6){inn(els,t,{scale:s,y:20},.75,st,'back.out(1.7)')}
+function out(els,t,to={y:-40},d=.45){tl.to(els,{opacity:0,duration:d,ease:'power2.in',...to},t)}
+function kin(el,t,st=.075){const ws=qa('.w',el);inn(ws,t,{y:70,filter:'blur(10px)'},.85,st);
+  qa('.mk>i',el).forEach((m,k)=>{gsap.set(m,{scaleX:0});tl.to(m,{scaleX:1,duration:.6,ease:'power3.inOut'},t+.25+ws.indexOf(m.parentNode)*st)});}
+function strike(el,t){qa('.strike>b',el).forEach(b=>{gsap.set(b,{scaleX:0});tl.to(b,{scaleX:1,duration:.4,ease:'power2.inOut'},t)})}
+function counter(el,a,b,t,d,f=tk){U.push(T=>{el.textContent=f(a+(b-a)*eo(prog(T,t,d)))})}
+function typer(el,text,t,cps=22){const g=[...new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(text)].map(s=>s.segment);
+  U.push(T=>{const n=Math.floor(cl((T-t)*cps,0,g.length));el.textContent=g.slice(0,n).join('');})}
+function grow(wrap,t,d=.55){ // stacked item growing from 0 height
+  const inner=wrap.firstElementChild;const h=inner.offsetHeight;
+  U.push(T=>{const p=eo(prog(T,t,d));wrap.style.height=(h*p)+'px';inner.style.opacity=cl(prog(T,t+.05,d*.8));inner.style.transform=`translateY(${(1-p)*40}px) scale(${.92+.08*p})`;});
+}
+function wig(el,t0,t1,amp=6,f=13){U.push(T=>{if(T<t0||T>t1){el.style.translate='0 0';return}const k=Math.sin((T-t0)/(t1-t0)*Math.PI);el.style.translate=`${Math.sin(T*f)*amp*k}px ${Math.cos(T*f*1.3)*amp*.6*k}px`})}
+function floaty(el,amp=10,sp=1,ph=0){U.push(T=>{el.style.translate=`${Math.sin(T*sp*.9+ph)*amp*.6}px ${Math.sin(T*sp+ph)*amp}px`})}
+const AVC=['#7C5CFF','#F97316','#0EA5E9','#E5484D','#16A34A','#D946EF','#14B8A6','#EAB308'];
+const AV=(txt,c,s=64)=>`<div class="av" style="width:${s}px;height:${s}px;background:${c};font-size:${s*.42}px">${txt}</div>`;
+const IMG=(n,s='')=>`<img src="img/${n}" style="${s}">`;
+
+/* ---------- background blobs (global, light scenes are transparent) ---------- */
+document.getElementById('bg').innerHTML=`
+<div class="blob" id="b1" style="width:1100px;height:1100px;background:radial-gradient(closest-side,rgba(200,240,60,.42),rgba(200,240,60,0))"></div>
+<div class="blob" id="b2" style="width:1000px;height:1000px;background:radial-gradient(closest-side,rgba(200,240,60,.30),rgba(200,240,60,0))"></div>
+<div class="blob" id="b3" style="width:800px;height:800px;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))"></div>`;
+U.push(T=>{q('#b1').style.transform=`translate(${420+Math.sin(T*.21)*180}px,${-300+Math.cos(T*.17)*160}px)`;
+ q('#b2').style.transform=`translate(${-420+Math.cos(T*.19)*160}px,${1180+Math.sin(T*.23)*180}px)`;
+ q('#b3').style.transform=`translate(${140+Math.sin(T*.13)*220}px,${600+Math.cos(T*.11)*260}px)`;});
+
+function build(){
+
+/* ======================= S1 HOOK 0 - 8.75 ======================= */
+const roles=[['ওয়েব ডেভেলপার','globe'],['কাস্টমার সাপোর্ট','chat'],['পেজ মডারেটর','inbox'],['অর্ডার ম্যানেজার','box'],['মার্কেটার','mega'],['ডাটা অ্যানালিস্ট','pie']];
+const rp=[[30,780],[700,780],[16,1010],[716,1010],[30,1240],[700,1240]];
+const s0_=S('s1',`<div class="cam">
+ <div class="ctr sub" style="top:250px;font-size:56px" id="a1">${WD('আমি যদি আপনাকে বলি…')}</div>
+ <div class="ctr h" style="top:340px;font-size:118px" id="a2">${WD('একটা [[ই-কমার্স]]')}</div>
+ <div class="ctr h" style="top:490px;font-size:118px" id="a3">${WD('ব্যবসা রান করতে')}</div>
+ <div class="abs" id="ring" style="left:540px;top:1020px"></div>
+ <div class="card" id="store" style="left:345px;top:820px;width:390px;height:400px;padding:34px">
+   <div class="row" style="gap:10px"><i style="width:14px;height:14px;border-radius:9px;background:#ff6b6b"></i><i style="width:14px;height:14px;border-radius:9px;background:#ffc14d"></i><i style="width:14px;height:14px;border-radius:9px;background:#4cd964"></i></div>
+   <div class="tile" style="width:150px;height:150px;margin:34px auto 22px;border-radius:44px">${I('store',90,1.7)}</div>
+   <div class="h" style="text-align:center;font-size:44px">আপনার স্টোর</div>
+   <div style="height:12px;width:60%;margin:16px auto 0;background:#EFEAE0;border-radius:9px"></div></div>
+ ${roles.map((r,k)=>`<div class="abs rl" style="left:${rp[k][0]}px;top:${rp[k][1]}px"><div class="pill" style="font-size:28px;padding:14px 24px 14px 14px;gap:12px"><span class="tile" style="width:58px;height:58px;border-radius:18px;background:${k%2?'#EAF9B8':'#F1ECE2'}">${I(r[1],34)}</span><span class="strike">${r[0]}<b></b></span></div></div>`).join('')}
+ <div class="ctr" style="top:1490px"><div class="pill ink h" id="stamp" style="font-size:56px;padding:26px 50px;color:#fff;font-family:Anek">${WD('আলাদা মানুষ [[হায়ার]] করতে হবে না')}</div></div>
+ <div class="ctr h" style="top:1660px;font-size:96px" id="a4">${WD('বিশ্বাস করবেন')}<span class="w" id="qm" style="color:#9bc21b;margin-left:10px">?</span></div>
+</div>`);
+scene(s0_,0,8.75);
+kin(q('#a1',s0_),.15);kin(q('#a2',s0_),.7);kin(q('#a3',s0_),1.5);
+pop(q('#store',s0_),1.2,0,.4);
+q('#ring',s0_).innerHTML=[0,1,2].map(k=>`<div class="abs rg" style="left:-300px;top:-300px;width:600px;height:600px;border-radius:50%;border:2px solid rgba(160,200,30,.5)"></div>`).join('');
+qa('.rg',s0_).forEach((r,k)=>U.push(T=>{const p=((T*0.45+k/3)%1);r.style.transform=`scale(${.55+p*.9})`;r.style.opacity=T<1.4?0:(1-p)*.9}));
+qa('.rl',s0_).forEach((r,k)=>{pop(r,3.7+k*.18,0,.5);floaty(r,7,1.4,k)});
+qa('.rl .strike>b',s0_).forEach((b,k)=>{gsap.set(b,{scaleX:0});tl.to(b,{scaleX:1,duration:.35,ease:'power2.inOut'},5.6+k*.09)});
+tl.to(qa('.rl .pill',s0_),{opacity:.5,duration:.4,stagger:.09},5.7);
+gsap.set(q('#stamp',s0_),{opacity:0,scale:2,rotation:-8});tl.to(q('#stamp',s0_),{opacity:1,scale:1,rotation:-3,duration:.55,ease:'back.out(2)'},5.95);
+kin(q('#stamp',s0_),6.1,.05);
+kin(q('#a4',s0_),7.05);
+tl.fromTo(q('#qm',s0_),{rotation:0},{rotation:12,y:-20,duration:.3,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},7.7);
+
+/* ======================= S2 TASK GRAPH 8.75 - 27.05 ======================= */
+const nodes=[
+ ['globe','ওয়েবসাইট বানানো',`<div style="border-radius:18px;border:2px solid #EEE8DD;overflow:hidden"><div class="row" style="gap:8px;padding:10px 14px;background:#F6F2EA"><i style="width:10px;height:10px;border-radius:5px;background:#ddd"></i><i style="width:10px;height:10px;border-radius:5px;background:#ddd"></i><span class="mono" style="font-size:16px;color:#8a837a;margin-left:10px">orlene.brandbeats.agency</span></div><div class="row" style="gap:12px;padding:14px;justify-content:center;background:#efe7da">${['b_lav_c.png','b_teal_c.png','b_blue_c.png','b_grey_c.png'].map(n=>IMG(n,'height:120px')).join('')}</div></div>`],
+ ['chat','কাস্টমারের সাথে কথা বলা',`<div style="display:flex;flex-direction:column;gap:12px"><div class="ui" style="align-self:flex-start;background:#F1ECE3;padding:14px 20px;border-radius:22px 22px 22px 6px;font-size:24px">ভাইয়া, দাম কত?</div><div class="ui" style="align-self:flex-end;background:var(--ink);color:#fff;padding:14px 20px;border-radius:22px 22px 6px 22px;font-size:24px">৳২,৪৯৯ · COD আছে ✓</div></div>`],
+ ['inbox','কমেন্ট আর ইনবক্স সামলানো',`<div style="display:flex;flex-direction:column;gap:10px">${[['R','রাকিব','price?'],['S','সুমাইয়া','L size ache?'],['T','তানিয়া','inbox plz']].map((x,k)=>`<div class="row" style="gap:12px">${AV(x[0],AVC[k],44)}<div class="ui" style="font-size:22px"><b>${x[1]}</b> <span style="color:#8a837a">${x[2]}</span></div></div>`).join('')}</div><div class="chip abs" style="right:30px;top:30px;background:var(--red);color:#fff">99+</div>`],
+ ['truck','অর্ডার এলে কুরিয়ারে বুক',`<div class="row" style="gap:20px"><div class="tile" style="width:110px;height:110px;background:#F7E7C4;color:#9a6a12">${I('box',64)}</div><div><div class="pill lime" style="font-size:26px;padding:10px 22px">${I('check',26,2.6)} Booked</div><div class="mono" style="font-size:18px;color:#8a837a;margin-top:12px">Pathao · #316721734</div></div></div>`],
+ ['trend','কোন প্রোডাক্ট পুশ হবে',`<div class="row" style="gap:18px;align-items:flex-end"><div style="background:#EAF9B8;border-radius:20px;padding:10px 16px">${IMG('b_lav_c.png','height:118px')}</div>${[40,62,50,86,110].map(h=>`<div class="bar" style="width:26px;height:${h}px"></div>`).join('')}<div style="color:#7aa312">${I('up',54,2.4)}</div></div>`],
+ ['users','কাস্টমারের ডাটা দেখা',`<div style="display:flex;flex-direction:column;gap:8px">${[['MS','মো. শহিদুল','৳৬,৪৫০'],['RN','রুহিতা','৳২,৫৭৯'],['G','গেস্ট','৳৯৮৮']].map((x,k)=>`<div class="row ui" style="gap:12px;font-size:22px;background:#F7F3EC;border-radius:14px;padding:6px 12px">${AV(x[0],AVC[k+3],38)}<span style="flex:1">${x[1]}</span><b>${x[2]}</b></div>`).join('')}</div>`],
+ ['pie','মার্কেটিং অ্যানালাইসিস',`<div class="row" style="gap:26px"><div style="width:130px;height:130px;border-radius:50%;background:conic-gradient(#C8F03C 0 46%,#1D1A17 0 72%,#E7E0D4 0)"></div><div class="ui" style="font-size:22px;line-height:1.9"><div><i class="dot" style="background:#C8F03C"></i> Facebook 46%</div><div><i class="dot" style="background:#1D1A17"></i> Instagram 26%</div><div><i class="dot" style="background:#E7E0D4"></i> Organic 28%</div></div></div>`],
+ ['target','পরের মার্কেটিং মুভ কী',`<div class="row" style="gap:18px"><div class="tile" style="width:110px;height:110px;background:var(--ink);color:var(--lime)">${I('target',66)}</div><div class="ui"><div class="lbl">NEXT MOVE</div><div style="font-size:30px;font-weight:700;margin-top:4px">ঈদ ক্যাম্পেইন?</div><div style="font-size:22px;color:#8a837a">বাজেট · অডিয়েন্স · ক্রিয়েটিভ</div></div></div>`]];
+const NX=k=>k%2?380:60, NY=k=>380+k*560;
+const cues2=[9.1,10.4,12.1,14.6,16.9,19.9,21.5,23.5];
+let path='M '+(NX(0)+320)+' '+(NY(0)+200);
+for(let k=1;k<8;k++){const x0=NX(k-1)+320,y0=NY(k-1)+200,x1=NX(k)+320,y1=NY(k)+200;path+=` C ${x0} ${y0+300}, ${x1} ${y1-300}, ${x1} ${y1}`}
+const s1_=S('s2',`<div class="abs" id="world" style="left:0;top:0;width:1080px;height:5000px;transform-origin:540px 0">
+ <div class="abs" style="inset:0;background-image:linear-gradient(rgba(29,26,23,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(29,26,23,.045) 2px,transparent 2px);background-size:60px 60px"></div>
+ <svg class="abs" width="1080" height="5000" style="left:0;top:0"><path d="${path}" fill="none" stroke="#bdb5a7" stroke-width="4" stroke-dasharray="4 16" stroke-linecap="round"/><path id="pl" d="${path}" fill="none" stroke="#9BC21B" stroke-width="6" stroke-linecap="round"/></svg>
+ ${nodes.map((n,k)=>`<div class="card nd" style="left:${NX(k)}px;top:${NY(k)}px;width:640px;padding:34px 36px">
+   <div class="row" style="gap:22px;margin-bottom:26px"><div class="tile" style="width:84px;height:84px;border-radius:24px">${I(n[0],48)}</div><div class="h" style="font-size:44px;flex:1">${n[1]}</div><div class="mono" style="font-size:22px;color:#b0a89b">0${k+1}</div></div>${n[2]}</div>`).join('')}
+</div>
+<div class="ctr" style="top:120px"><div class="pill" id="hd2" style="font-size:34px"><span class="tile" style="width:46px;height:46px;border-radius:14px">${I('loop',28)}</span><span class="h" style="font-family:Anek">প্রতিদিনের কাজের লিস্ট</span><span class="mono" id="c2" style="color:#9BC21B;font-weight:700">01/08</span></div></div>
+<div class="ctr h" id="sum2" style="top:1700px;font-size:78px">${WD('৮টা কাজ, [[৮টা আলাদা হাত]]')}</div>`);
+scene(s1_,8.75,27.05,{noCam:true});
+const world=q('#world',s1_);
+qa('.nd',s1_).forEach((n,k)=>pop(n,cues2[k]-.05,0,.75));
+gsap.set(world,{y:0});
+cues2.forEach((c,k)=>{if(k>0)tl.to(world,{y:-(NY(k)-560),duration:1.1,ease:'power3.inOut'},c-.45)});
+tl.to(world,{y:180,scale:.33,duration:1.6,ease:'power3.inOut'},25.2);
+inn(q('#hd2',s1_),8.9,{y:-60});
+kin(q('#sum2',s1_),25.9);
+const pl=q('#pl',s1_);
+U.push(T=>{const L=pl.getTotalLength?pl.getTotalLength():4000;let k=0;for(let i=0;i<8;i++)if(T>=cues2[i])k=i;
+ const segT=k<7?cl((T-cues2[k])/(cues2[k+1]-cues2[k])):1; const frac=(k+ (k<7? eio(cl(segT*1.6)) :0))/7;
+ pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L*(1-cl(frac));
+ q('#c2',s1_).textContent='0'+(k+1)+'/08';});
+
+/* ======================= S3 COST 27.05 - 32.58 ======================= */
+const team=[['ডেভেলপার','৳২৫,০০০','#7C5CFF'],['সাপোর্ট','৳১৫,০০০','#F97316'],['অর্ডার','৳১৪,০০০','#0EA5E9'],['মার্কেটার','৳২২,০০০','#E5484D']];
+const PERSON=(c)=>`<svg viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="60" fill="${c}" opacity=".16"/><circle cx="60" cy="46" r="20" fill="${c}"/><path d="M22 104c4-22 20-34 38-34s34 12 38 34" fill="${c}"/></svg>`;
+const s2_=S('s3',`<div class="cam">
+ <div class="ctr sub" style="top:330px;font-size:62px" id="c3a">${WD('এতদিন একটা ছোট ব্যবসাতেও')}</div>
+ <div class="ctr h" style="top:430px;font-size:112px" id="c3b">${WD('আলাদা আলাদা [[মানুষ]] লাগত')}</div>
+ ${team.map((m,k)=>`<div class="card tm" style="left:${45+k*252}px;top:760px;width:234px;height:390px;padding:26px 10px;text-align:center"><div style="display:flex;justify-content:center">${PERSON(m[2])}</div><div class="h" style="font-size:38px;margin-top:18px">${m[0]}</div><div class="mono" style="font-size:24px;color:#8a837a;margin-top:8px">${m[1]}</div></div>`).join('')}
+ <div class="card" id="cost" style="left:110px;top:1250px;width:860px;padding:40px 48px">
+   <div class="row" style="justify-content:space-between"><div class="h" style="font-size:42px">মাসিক বেতন খরচ</div><div class="chip" style="background:#FDE2E2;color:var(--red)">${I('up',22,2.6)} প্রতি মাসে</div></div>
+   <div class="h" id="costN" style="font-size:150px;color:var(--red);margin-top:10px;font-family:Anek">৳০</div>
+   <div style="height:18px;border-radius:9px;background:#F1ECE3;overflow:hidden"><div id="costB" style="height:100%;width:100%;background:linear-gradient(90deg,#FDBA74,#E5484D);transform-origin:left"></div></div></div>
+</div>`);
+scene(s2_,27.05,32.58);
+kin(q('#c3a',s2_),27.15);kin(q('#c3b',s2_),28.6);
+qa('.tm',s2_).forEach((m,k)=>pop(m,29.3+k*.22,0,.5));
+inn(q('#cost',s2_),30.1,{y:80});
+counter(q('#costN',s2_),0,76000,30.3,2.0);
+gsap.set(q('#costB',s2_),{scaleX:0});tl.to(q('#costB',s2_),{scaleX:1,duration:2,ease:'power3.out'},30.3);
+
+/* ======================= S4 ROLES -> YOU 32.58 - 41.65 ======================= */
+const rr=[['globe','একজন ওয়েবসাইট দেখবে','#7C5CFF'],['chat','একজন কাস্টমারের রিপ্লাই দেবে','#F97316'],['box','একজন অর্ডার ম্যানেজ করবে','#0EA5E9'],['mega','একজন মার্কেটিং করবে','#E5484D']];
+const s3_=S('s4',`<div class="cam">
+ <svg class="abs" width="1080" height="1920" style="left:0;top:0">${rr.map((r,k)=>`<path class="ln" d="M 540 610 C 540 700, ${k%2?960:120} 760, ${k%2?960:120} ${800+k*200}" fill="none" stroke="#1D1A17" stroke-width="3" stroke-dasharray="6 10"/>`).join('')}</svg>
+ <div class="card" id="you" style="left:200px;top:250px;width:680px;height:360px;background:var(--ink);color:#fff;padding:38px 44px">
+   <div class="row" style="gap:26px"><div class="av" style="width:120px;height:120px;background:var(--lime);color:var(--ink);font-size:32px">আপনি</div>
+   <div><div class="lbl" style="color:#9d968b">FOUNDER · CEO · সব কিছু</div><div class="h" style="font-size:56px;margin-top:6px">সবকিছুর উপরে আপনি</div></div></div>
+   <div class="row" style="gap:12px;margin-top:34px">${['অর্ডার ১২','মেসেজ ৪৭','কমেন্ট ৩২','কুরিয়ার ৯'].map(x=>`<span class="chip nt" style="background:#2c2925;color:#fff">${I('bell',22)} ${x}</span>`).join('')}</div>
+   <div class="chip abs" id="badge4" style="right:-20px;top:-26px;background:var(--red);color:#fff;font-size:34px;padding:10px 22px">৯৯+</div></div>
+ ${rr.map((r,k)=>`<div class="card rr" style="left:${k%2?150:90}px;top:${740+k*200}px;width:840px;height:160px;padding:0 34px;display:flex;align-items:center;gap:26px"><div class="av" style="width:96px;height:96px;background:${r[2]}">${I('user',50)}</div><div class="h" style="font-size:46px;flex:1">${r[1]}</div><div class="tile" style="width:76px;height:76px;border-radius:22px;background:#F1ECE3">${I(r[0],40)}</div></div>`).join('')}
+ <div class="ctr h" style="top:1610px;font-size:64px;color:var(--mut)" id="t4">${WD('মানে ৪ জন মানুষ, আর')} <span class="w" style="color:var(--ink)">আপনি</span></div>
+</div>`);
+scene(s3_,32.58,41.65);
+[32.7,34.0,36.0,37.7].forEach((c,k)=>inn(qa('.rr',s3_)[k],c,{x:k%2?200:-200,opacity:0},.8));
+qa('.ln',s3_).forEach((l,k)=>{const L=900;gsap.set(l,{strokeDasharray:'6 10',opacity:0});tl.to(l,{opacity:1,duration:.4},39.2+k*.1)});
+pop(q('#you',s3_),39.0,0,.5);pop(qa('.nt',s3_),39.6,.15,.4);pop(q('#badge4',s3_),40.2,0,.2);
+wig(q('#you',s3_),40.2,41.7,7,24);
+kin(q('#t4',s3_),39.4);
+
+/* ======================= S5 EMPLOYEE (dark) 41.65 - 46.75 ======================= */
+const s4_=S('s5',`<div class="cam">
+ <div class="ctr h" style="top:130px;font-size:120px" id="e1">${WD('ব্যবসা আপনার,')}</div>
+ <div class="ctr h" style="top:280px;font-size:66px;color:#a9a294" id="e2">${WD('কিন্তু সারাদিন আপনি')}</div>
+ <div class="abs" id="lan" style="left:340px;top:400px;width:400px;height:1100px;transform-origin:200px 0">
+   <svg class="abs" width="400" height="300" style="left:0;top:0"><path d="M150 0 L200 280 L250 0" stroke="#C8F03C" stroke-width="18" fill="none" opacity=".85"/></svg>
+   <div class="card" style="left:-60px;top:260px;width:520px;height:620px;overflow:hidden;color:var(--ink)">
+     <div class="row" style="background:var(--ink);color:#fff;padding:22px 30px;justify-content:space-between"><span class="mono" style="font-size:24px;letter-spacing:.2em">STAFF ID</span><span class="dot" style="background:var(--lime)"></span></div>
+     <div style="padding:30px;text-align:center"><div class="av" style="width:150px;height:150px;margin:0 auto;background:#F1ECE3;color:var(--ink)">${I('user',90,1.5)}</div>
+     <div class="h" style="font-size:56px;margin-top:18px">আপনি</div>
+     <div class="chip" style="background:var(--lime);font-size:26px;margin-top:6px">পদ: সবকিছু</div>
+     <div class="ui" style="font-size:24px;color:#8a837a;margin-top:18px">${I('clock',22)} ডিউটি: সকাল ৯টা থেকে রাত ২টা</div>
+     <div style="height:44px;margin:22px 20px 0;background:repeating-linear-gradient(90deg,#1D1A17 0 3px,transparent 3px 7px,#1D1A17 7px 8px,transparent 8px 13px)"></div></div></div></div>
+ <div class="ctr h" style="top:1560px;font-size:120px;color:var(--lime)" id="e3">${WD('ব্যবসার কর্মচারী।')}</div>
+</div>`,1);
+scene(s4_,41.65,46.75);
+kin(q('#e1',s4_),41.75);kin(q('#e2',s4_),43.3);
+gsap.set(q('#lan',s4_),{y:-1300,rotation:-14});tl.to(q('#lan',s4_),{y:0,duration:1.1,ease:'power3.out'},43.7);tl.to(q('#lan',s4_),{rotation:0,duration:2.2,ease:'elastic.out(1,.35)'},43.8);
+kin(q('#e3',s4_),44.7);
+
+/* ======================= S6 BRAND REVEAL (dark) 46.75 - 49.75 ======================= */
+const s5_=S('s6',`<div class="cam">
+ <div class="abs" id="orb" style="left:290px;top:560px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F3FFB8 0%,#C8F03C 38%,#7FA80F 100%);box-shadow:0 0 180px 40px rgba(200,240,60,.45)"></div>
+ ${[0,1,2].map(k=>`<div class="abs orr" style="left:140px;top:410px;width:800px;height:800px;border-radius:50%;border:2px solid rgba(200,240,60,.5)"></div>`).join('')}
+ <div class="abs" id="lg6" style="left:415px;top:685px">${LOGO(250,'#1D1A17','#C8F03C')}</div>
+ <div class="ctr" style="top:1180px" id="wm6"><span style="font:800 112px Inter;letter-spacing:-.03em">Brand Beats</span> <span class="pill lime" style="font:800 84px Inter;padding:4px 30px;vertical-align:14px;color:var(--ink)">OS</span></div>
+ <div class="ctr h" style="top:1360px;font-size:70px;color:#cfc8bb" id="id6">${WD('এখানেই [[আইডিয়াটা]]')}</div>
+</div>`,1);
+scene(s5_,46.75,49.75);
+gsap.set(q('#orb',s5_),{scale:0});tl.to(q('#orb',s5_),{scale:1,duration:1,ease:'expo.out'},46.85);
+qa('.orr',s5_).forEach((r,k)=>U.push(T=>{const p=((T*.5+k/3)%1);r.style.transform=`scale(${.5+p*.8})`;r.style.opacity=T<47.2?0:(1-p)*.8}));
+pop(q('#lg6',s5_),47.15,0,.3);inn(q('#wm6',s5_),47.5,{y:60,filter:'blur(10px)'});kin(q('#id6',s5_),48.0);
+q('#id6 .mk>i',s5_).style.color='var(--ink)';qa('#id6 .mk',s5_).forEach(m=>m.style.color='#1D1A17');
+
+/* ======================= S7 NOT A TOOL -> SYSTEM 49.75 - 60.0 ======================= */
+const tasks=[['chat','রিপ্লাই'],['box','অর্ডার কনফার্ম'],['truck','কুরিয়ার বুক'],['tag','স্টক চেক'],['inbox','কমেন্ট'],['card','পেমেন্ট'],['users','কাস্টমার'],['mega','অ্যাড চেক']];
+const s6_=S('s7',`<div class="cam">
+ <div id="p7a">
+  <div class="ctr sub" style="top:300px;font-size:62px" id="t7a">${WD('আমরা AI-কে')}</div>
+  <div class="ctr h" style="top:395px;font-size:120px" id="t7b">${WD('শুধু একটা ~~টুল~~')}</div>
+  <div class="ctr h" style="top:545px;font-size:120px" id="t7c">${WD('হিসেবে [[দেখি না]]')}</div>
+  <div class="card" id="wr" style="left:390px;top:860px;width:300px;height:300px;display:grid;place-items:center"><div class="tile" style="width:200px;height:200px;border-radius:56px;background:#F1ECE3">${I('wrench',120,1.6)}</div></div>
+ </div>
+ <div id="p7b">
+  <div class="ctr h" style="top:230px;font-size:96px" id="t7d">${WD('প্রতিদিন, [[বারবার]]')}</div>
+  <div class="ctr sub" style="top:360px;font-size:54px" id="t7e">${WD('যেসব কাজ করতে হয়')}</div>
+  <div class="ctr" style="top:470px"><span class="pill mono" id="cnt7" style="font-size:34px">${I('loop',30)} আজ: ×০</span></div>
+  <div class="abs" id="ell" style="left:90px;top:700px;width:900px;height:620px;border-radius:50%;border:3px dashed #cfc6b6"></div>
+  ${tasks.map(x=>`<div class="abs tk7" style="left:0;top:0"><div class="pill" style="font-size:30px;padding:14px 24px 14px 14px"><span class="tile" style="width:52px;height:52px;border-radius:16px">${I(x[0],30)}</span>${x[1]}</div></div>`).join('')}
+  <div class="abs" id="core7" style="left:340px;top:810px;width:400px;height:400px;border-radius:110px;background:var(--ink);display:grid;place-items:center;box-shadow:0 50px 120px -20px rgba(120,160,20,.55)"><div style="text-align:center">${LOGO(150,'#C8F03C','#1D1A17')}<div style="font:800 46px Inter;color:#fff;margin-top:18px">SYSTEM</div></div></div>
+  <div class="ctr h" style="top:1480px;font-size:104px" id="t7f">${WD('একটা [[সিস্টেমের]] মধ্যে')}</div>
+ </div>
+</div>`);
+scene(s6_,49.75,60.0);
+kin(q('#t7a',s6_),49.85);kin(q('#t7b',s6_),50.3);strike(q('#t7b',s6_),51.25);kin(q('#t7c',s6_),51.35);
+pop(q('#wr',s6_),50.6,0,.5);tl.to(q('#wr',s6_),{rotation:-25,scale:.6,opacity:0,duration:.5,ease:'back.in(2)'},51.4);
+out(q('#p7a',s6_),52.3,{y:-80,filter:'blur(10px)'});
+kin(q('#t7d',s6_),52.6);kin(q('#t7e',s6_),53.4);inn(q('#cnt7',s6_),53.6,{y:30});inn(q('#ell',s6_),53.0,{scale:.7});
+counter(q('#cnt7',s6_),0,128,53.8,3.2,v=>'আজ: ×'+bn(Math.round(v)));
+q('#cnt7',s6_).innerHTML='';
+const tk7=qa('.tk7',s6_);
+U.push(T=>{const suck=eio(prog(T,56.6,1.3));tk7.forEach((e,k)=>{const a=k/8*Math.PI*2+T*.55;const r=(1-suck);
+  const x=540+Math.cos(a)*440*r, y=1010+Math.sin(a)*300*r; e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${(1+.3*(Math.sin(a)+1)/2)*(1-suck*.7)})`;
+  e.style.opacity=T<53.2?0:cl((T-53.2-k*.12)/.4)*(1-cl((suck-.75)*4)); e.style.zIndex=Math.round(Math.sin(a)*10)+10;})});
+gsap.set(q('#core7',s6_),{scale:0,opacity:0});tl.to(q('#core7',s6_),{scale:1,opacity:1,duration:.9,ease:'back.out(1.6)'},57.4);
+tl.to(q('#ell',s6_),{opacity:0,scale:.3,duration:.8,ease:'power2.in'},56.8);
+kin(q('#t7f',s6_),57.9);
+
+/* ======================= S8/9 CHAT -> ORDER 60.0 - 81.12 ======================= */
+const cust=(txt,lang,c)=>`<div class="mw"><div style="padding-bottom:22px"><div class="row" style="gap:14px;align-items:flex-end">${AV('R','#7C5CFF',56)}<div><div class="ui" style="background:#F1ECE3;padding:20px 26px;border-radius:30px 30px 30px 8px;font-size:34px;max-width:620px">${txt}</div><span class="chip" style="background:${c};margin-top:10px;font-size:20px">${lang}</span></div></div></div></div>`;
+const ai=(inner,meta='AI · ব্যবসার নিয়ম মেনে')=>`<div class="mw"><div style="padding-bottom:22px;display:flex;flex-direction:column;align-items:flex-end"><div class="ui" style="background:var(--ink);color:#fff;padding:22px 28px;border-radius:30px 30px 8px 30px;font-size:33px;max-width:700px;line-height:1.45">${inner}</div><div class="ui" style="font-size:20px;color:#8a837a;margin-top:8px"><span class="chip" style="background:var(--lime);font-size:18px;padding:3px 12px">AI</span> ${meta}</div></div></div>`;
+const s7_=S('s8',`<div class="abs" id="w8" style="left:0;top:0;width:1080px;height:3400px">
+ <div class="ctr h" style="top:110px;font-size:72px" id="t8">${WD('কাস্টমার মেসেজ করল')}</div>
+ <div class="card" style="left:50px;top:240px;width:980px;height:1420px;overflow:hidden">
+  <div class="row" style="gap:20px;padding:28px 34px;border-bottom:2px solid #F0EBE2">${AV('R','#7C5CFF',76)}<div class="ui" style="flex:1"><div style="font-size:34px;font-weight:700">রাকিব হাসান</div><div style="font-size:22px;color:#8a837a">Messenger · এখন অনলাইন</div></div><span class="chip" style="background:#E7F8EE;color:var(--green);font-size:22px"><i class="dot"></i> AI ON</span></div>
+  <div class="row" style="gap:10px;padding:16px 34px">${['All 6','Messenger 3','Instagram 1','WhatsApp 1','Live Chat 1'].map((x,k)=>`<span class="chip" style="background:${k==1?'var(--ink)':'#F4F0E8'};color:${k==1?'#fff':'#5f584f'};font-size:20px">${x}</span>`).join('')}</div>
+  <div id="th" style="position:absolute;left:34px;right:34px;top:200px;bottom:120px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+   ${cust('আপু, এই ব্লেজারটা কি L সাইজে আছে?','বাংলা','#EAF9B8')}
+   ${cust('Is delivery available outside Dhaka?','English','#DCEBFF')}
+   ${cust('Bhaiya price koto? COD hobe?','Banglish','#FBE3CF')}
+   <div class="mw"><div style="padding-bottom:22px;display:flex;justify-content:flex-end"><div style="background:#2a2723;border-radius:30px;padding:24px 30px;display:flex;gap:10px">${[0,1,2].map(k=>`<i class="td" style="width:14px;height:14px;border-radius:7px;background:#C8F03C;display:block"></i>`).join('')}</div></div></div>
+   ${ai('জি ভাইয়া! L সাইজ স্টকে আছে 😊 দাম ৳২,৪৯৯। ঢাকার বাইরে ডেলিভারি ৳১২০, ক্যাশ অন ডেলিভারি আছে ✓')}
+   ${ai(`<div class="row" style="gap:22px"><div style="background:#EFE7DA;border-radius:22px;padding:12px 18px">${IMG('b_blue_c.png','height:170px')}</div><div><div style="font-size:30px;font-weight:700">Blazer · Light Blue Check</div><div style="font-size:26px;color:#C8F03C;margin-top:6px">৳২,৪৯৯ · L স্টকে আছে</div><div class="pill lime" style="font-size:24px;padding:10px 22px;margin-top:14px">${I('cart',24)} অর্ডার করুন</div></div></div>`,'AI · প্রোডাক্ট দেখাচ্ছে')}
+   ${cust('ok nibo 👍','Banglish','#FBE3CF')}
+   ${ai(`দারুণ! অর্ডার নিচ্ছি ✓<div style="background:#2c2925;border-radius:20px;padding:18px 22px;margin-top:14px;font-size:28px;line-height:1.8"><div><span style="color:#9d968b">নাম:</span> <span id="f1"></span></div><div><span style="color:#9d968b">ফোন:</span> <span id="f2" class="mono"></span></div><div><span style="color:#9d968b">ঠিকানা:</span> <span id="f3"></span></div></div>`,'AI · তথ্য সংগ্রহ')}
+  </div>
+  <div class="row" style="position:absolute;left:34px;right:34px;bottom:28px;gap:16px"><div class="ui" style="flex:1;border:2px solid #EEE8DD;border-radius:40px;padding:18px 28px;font-size:26px;color:#b0a89b">Type a message…</div><div class="pill" style="background:var(--violet);color:#fff">Send</div></div>
+ </div>
+ <div class="card" id="ctx" style="left:540px;top:470px;width:470px;padding:28px 30px;background:#FDFDF8">
+  <div class="row" style="gap:12px"><span class="tile" style="width:52px;height:52px;border-radius:16px">${I('spark',30)}</span><span class="h" style="font-size:34px">AI বুঝে নিচ্ছে</span></div>
+  ${[['ভাষা','Banglish → বাংলায় উত্তর'],['ইনটেন্ট','কিনতে চায়'],['নিয়ম','বাইরে ৳১২০ · COD ✓']].map(r=>`<div class="ui cx" style="margin-top:16px;font-size:24px"><div class="lbl" style="font-size:18px">${r[0]}</div><div style="font-weight:600">${r[1]}</div></div>`).join('')}
+ </div>
+ <div class="ctr" style="top:1720px"><span class="pill ink" id="ok8" style="font-size:34px">${I('check',30,2.6)} <span style="color:var(--lime)">অর্ডার তৈরি</span> · ORD-0032</span></div>
+ <div class="ctr h" style="top:1890px;font-size:72px" id="t9">${WD('সরাসরি [[অর্ডার ম্যানেজমেন্টে]]')}</div>
+ <div class="card" style="left:50px;top:2030px;width:980px;height:1250px;overflow:hidden;background:#FBF9F5">
+  <div class="row" style="padding:34px 36px 10px;justify-content:space-between"><div class="ui"><div style="font-size:52px;font-weight:800">Orders</div><div style="font-size:24px;color:#8a837a">32 orders total</div></div><div class="row" style="gap:12px"><span class="pill" style="background:var(--violet);color:#fff;font-size:26px">+ Create Order</span><span class="pill" style="font-size:26px;color:#b7791f;box-shadow:0 0 0 2px #F6C66B inset">Approvals</span></div></div>
+  <div class="row" style="gap:22px;padding:10px 36px 20px;font:600 22px Inter,Hind">${[['All Order','#1D1A17'],['ডুপ্লিকেট (20)','#E5484D'],['POS','#1D1A17'],['Placed','#7C3AED'],['Confirmed','#2563EB'],['Shipped','#0E9F6E'],['Delivered','#16A34A']].map((x,k)=>`<span style="color:${x[1]};${k==0?'background:#fff;padding:8px 16px;border-radius:12px;box-shadow:0 0 0 1.5px #E7E0D4':''}">${x[0]}</span>`).join('')}</div>
+  <div style="display:flex;flex-direction:column;padding:0 30px" id="oms8">
+   ${[['ORD-0032','AI · Messenger','#E7F8EE','#16A34A','রাকিব হাসান','017••-•••812','৳2,619','Placed','#F59E0B',1],['ORD-0031','AI · Messenger','#E7F8EE','#16A34A','Shahidul','01880••••83','৳2,579','Placed','#F59E0B',0],['ORD-0030','AI · Messenger','#E7F8EE','#16A34A','Shahidul','01880••••83','৳2,579','Cancelled','#E5484D',0],['ORD-0029','Website · Facebook','#E3EEFF','#2563EB','Md Shahidul Islam','+8801880••••','৳2,579','Placed','#F59E0B',0]].map(o=>`<div class="${o[9]?'mw':''}"><div style="padding-bottom:18px"><div class="ui orow" style="background:${o[9]?'#FFFFFF':'#fff'};border-radius:24px;padding:24px 26px;box-shadow:0 0 0 2px ${o[9]?'#C8F03C':'#EFE9DF'};${o[9]?'box-shadow:0 0 0 4px #C8F03C,0 20px 50px -20px rgba(120,160,20,.6)':''}">
+    <div class="row" style="gap:16px"><span style="width:28px;height:28px;border-radius:8px;border:2px solid #cfc8bc"></span><span style="font-size:30px;font-weight:800;color:var(--violet);text-decoration:underline">${o[0]}</span><span class="chip" style="background:${o[2]};color:${o[3]};font-size:20px">${o[1]}</span><span style="flex:1"></span><span style="font-size:32px;font-weight:800">${o[6]}</span><span class="chip" style="border:2px solid ${o[8]};color:${o[8]};font-size:22px;background:#fff">${o[7]} ▾</span></div>
+    <div class="row" style="gap:14px;margin-top:16px;padding-left:44px">${AV(o[4][0],o[9]?'#7C5CFF':'#7C3AED',50)}<div><div style="font-size:26px;font-weight:700">${o[4]}</div><div style="font-size:22px;color:#8a837a">${o[5]}</div></div></div></div></div></div>`).join('')}
+  </div></div>
+</div>`);
+scene(s7_,60.0,81.12,{noCam:true});
+kin(q('#t8',s7_),60.0);
+const mws=qa('#th>.mw',s7_);
+[60.05,61.4,62.6,64.3,66.0,71.0,72.7,73.5].forEach((c,k)=>grow(mws[k],c));
+U.push(T=>{const m=mws[3];if(T>65.95){m.style.height=Math.max(0,parseFloat(m.style.height)*(1-eo(prog(T,65.95,.35))))+'px';m.firstElementChild.style.opacity=1-prog(T,65.95,.2)}});
+qa('.td',s7_).forEach((d,k)=>U.push(T=>{d.style.transform=`translateY(${Math.sin(T*9-k*.9)*6}px)`;d.style.opacity=.5+.5*Math.sin(T*9-k*.9)}));
+pop(q('#ctx',s7_),63.6,0,.7);inn(qa('.cx',s7_),64.0,{x:30},.6,.25);tl.to(q('#ctx',s7_),{opacity:0,y:40,duration:.4},68.8);
+typer(q('#f1',s7_),'রাকিব হাসান',74.9,16);typer(q('#f2',s7_),'017••-•••812',75.7,16);typer(q('#f3',s7_),'মিরপুর ১০, ঢাকা',76.5,16);
+pop(q('#ok8',s7_),77.6,0,.5);
+tl.to(q('#w8',s7_),{y:-1640,duration:1.4,ease:'power3.inOut'},78.0);
+kin(q('#t9',s7_),78.7);
+grow(q('#oms8>.mw',s7_),79.2,.7);
+
+/* ======================= S10 STOCK OUT 81.12 - 89.81 ======================= */
+const prods=[['b_lav_c.png','BLAZER 05 · LAVENDER GREY','৳2,499','10'],['b_teal_c.png','BLAZER 08 · TEAL','৳2,499','10'],['b_blue_c.png','BLAZER 10 · LIGHT BLUE CHECK','৳2,499','3'],['perf_card.png','PERFUME · THE NIGHT','৳792','50'],['b_grey_c.png','BLAZER 07 · GREY','৳2,499','10']];
+const s8_=S('s10',`<div class="cam">
+ <div class="ctr h" style="top:170px;font-size:120px" id="t10a">${WD('স্টক শেষ?')}</div>
+ <div class="ctr h" style="top:320px;font-size:72px;color:var(--mut)" id="t10b">${WD('সিস্টেম [[নিজেই বুঝবে]]')}</div>
+ <div class="card" id="tb10" style="left:50px;top:500px;width:980px;padding:34px 30px;background:#FBF9F5">
+  <div class="row" style="justify-content:space-between;padding:0 8px"><div class="ui"><div style="font-size:50px;font-weight:800">Products</div><div style="font-size:22px;color:#8a837a">13 products · inventory live</div></div><span class="pill" style="background:var(--violet);color:#fff;font-size:26px">+ Add Product</span></div>
+  <div class="row lbl" style="padding:26px 20px 10px;font-size:19px"><span style="flex:1">PRODUCT</span><span style="width:170px">PRICE</span><span style="width:190px">STOCK</span></div>
+  ${prods.map((p,k)=>`<div class="row ui pr" style="background:#fff;border-radius:22px;padding:14px 20px;margin-top:12px;box-shadow:0 0 0 2px #EFE9DF;gap:18px"><div style="width:84px;height:84px;border-radius:16px;background:#F1ECE3;display:grid;place-items:center;overflow:hidden">${IMG(p[0],'height:78px')}</div><span style="flex:1;font-size:24px;font-weight:800">${p[1]}</span><span style="width:170px;font-size:28px;font-weight:800">${p[2]}</span><span style="width:190px" class="row"><b class="sk mono" style="font-size:34px;color:${k==2?'#E5484D':'#16A34A'}">${p[3]}</b>${k==2?`<span class="chip so" style="background:var(--red);color:#fff;margin-left:14px;font-size:20px">Stock Out</span>`:''}</span></div>`).join('')}
+ </div>
+ <div class="card" id="toast10" style="left:90px;top:1420px;width:900px;padding:30px 34px;display:flex;gap:24px;align-items:center"><div class="tile" style="width:96px;height:96px">${I('bolt',54)}</div><div class="ui"><div class="lbl">AUTO · সিস্টেম আপডেট</div><div style="font-size:32px;font-weight:700;margin-top:4px">স্টোরে “Sold out” দেখানো হচ্ছে</div><div style="font-size:24px;color:#8a837a">AI কাস্টমারকে অন্য সাইজ সাজেস্ট করবে</div></div></div>
+ <div class="ctr" style="top:1660px"><span class="pill ink" id="ns10" style="font-size:36px"><span style="color:var(--lime)">${I('search',34)}</span> টিমকে আর খুঁজে দেখতে হবে না</span></div>
+</div>`);
+scene(s8_,81.12,89.81);
+kin(q('#t10a',s8_),81.25);inn(q('#tb10',s8_),81.4,{y:100});inn(qa('.pr',s8_),81.6,{x:-60},.6,.06);
+const r3=qa('.pr',s8_)[2];
+tl.to(r3,{boxShadow:'0 0 0 4px #C8F03C, 0 20px 50px -20px rgba(120,160,20,.6)',duration:.4},82.2);
+counter(r3.querySelector('.sk'),3,0,82.4,1.5,v=>String(Math.round(v)));
+tl.to(r3,{backgroundColor:'#FFF1F1',boxShadow:'0 0 0 4px #E5484D, 0 20px 50px -20px rgba(229,72,77,.5)',duration:.35},83.95);
+pop(q('.so',s8_),84.0,0,.3);wig(r3,83.95,84.7,8,40);
+kin(q('#t10b',s8_),84.5);inn(q('#toast10',s8_),85.0,{y:80});pop(q('#ns10',s8_),86.6,0,.6);
+
+/* ======================= S11 ANALYTICS 89.81 - 99.34 ======================= */
+const s9_=S('s11',`<div class="cam">
+ <div class="ctr h" style="top:140px;font-size:70px" id="t11">${WD('কোনটা বেশি বিক্রি হচ্ছে?')}</div>
+ <div class="card" id="k1" style="left:50px;top:300px;width:480px;height:600px;padding:30px;background:linear-gradient(160deg,#F4FCD9,#fff 60%)">
+  <div class="lbl">TOP PRODUCT</div><div class="h" style="font-size:44px;margin-top:6px">সবচেয়ে বেশি বিক্রি</div>
+  <div class="row" style="margin-top:20px;gap:18px;align-items:flex-end">${IMG('b_lav_c.png','height:250px')}<div style="color:#7aa312">${I('up',90,2.4)}</div></div>
+  <div class="row" style="gap:12px;align-items:flex-end;height:120px;margin-top:20px">${[40,55,48,70,82,100,118].map(h=>`<div class="bar b11" style="width:44px;height:${h}px"></div>`).join('')}</div></div>
+ <div class="card" id="k2" style="left:550px;top:300px;width:480px;height:600px;padding:30px">
+  <div class="lbl">SLOW MOVER</div><div class="h" style="font-size:44px;margin-top:6px">কোনটা পড়ে আছে</div>
+  <div class="row" style="margin-top:20px;gap:20px;align-items:flex-end"><div style="border-radius:22px;overflow:hidden;filter:grayscale(.6)">${IMG('perf_card.png','height:270px')}</div><div style="color:#b0a89b">${I('down',80,2.4)}</div></div>
+  <div class="chip" style="background:#F4F0E8;color:#7a736a;margin-top:24px;font-size:24px">${I('clock',22)} ৪৫ দিন কোনো বিক্রি নেই</div></div>
+ <div class="card" id="k3" style="left:50px;top:930px;width:980px;padding:30px 34px">
+  <div class="row" style="justify-content:space-between"><div class="h" style="font-size:44px">কাস্টমারের আগ্রহ</div><span class="chip" style="background:#EAF9B8">${I('eye',22)} Views · Cart</span></div>
+  ${[['b_lav_c.png','Lavender Grey',1240,92],['b_teal_c.png','Teal',860,64],['b_blue_c.png','Light Blue',640,48],['b_grey_c.png','Grey',310,24]].map(r=>`<div class="row ui" style="gap:18px;margin-top:18px"><div style="width:60px;height:60px;border-radius:14px;background:#F1ECE3;display:grid;place-items:center">${IMG(r[0],'height:54px')}</div><span style="width:200px;font-size:24px;font-weight:700">${r[1]}</span><div style="flex:1;height:26px;border-radius:13px;background:#F4F0E8"><div class="ib" style="height:100%;width:${r[3]}%;border-radius:13px;background:linear-gradient(90deg,#E4F7A3,#9BC21B);transform-origin:left"></div></div><span class="mono" style="width:110px;text-align:right;font-size:24px">${r[2].toLocaleString()}</span></div>`).join('')}</div>
+ <div class="row" style="position:absolute;left:50px;top:1400px;gap:20px">${[['Total Revenue',96645,'৳','+100% vs last month'],['Orders',31,'','+100% vs last month'],['Customers',16,'','from orders']].map((k,j)=>`<div class="card kp" style="position:relative;width:313px;padding:26px"><div class="ui" style="font-size:22px;color:#6f685f">${k[0]}</div><div class="kn" style="font:800 50px Inter;margin-top:6px">0</div><div class="ui" style="font-size:19px;color:var(--green)">${k[3]}</div></div>`).join('')}</div>
+ <div class="ctr" style="top:1690px"><span class="pill lime" id="one11" style="font-size:40px;padding:20px 40px">${I('grid',36)} <span class="h" style="font-family:Anek">সব ডাটা, এক জায়গা থেকে</span></span></div>
+</div>`);
+scene(s9_,89.81,99.34,{push:1.0});
+kin(q('#t11',s9_),89.9);inn(q('#k1',s9_),89.95,{y:80});
+qa('.b11',s9_).forEach((b,k)=>{gsap.set(b,{scaleY:0,transformOrigin:'bottom'});tl.to(b,{scaleY:1,duration:.7,ease:'back.out(1.6)'},90.4+k*.12)});
+inn(q('#k2',s9_),92.2,{y:80});inn(q('#k3',s9_),93.2,{y:80});
+qa('.ib',s9_).forEach((b,k)=>{gsap.set(b,{scaleX:0});tl.to(b,{scaleX:1,duration:1,ease:'power3.out'},93.6+k*.15)});
+inn(qa('.kp',s9_),95.0,{y:60},.7,.12);
+const kn=qa('.kn',s9_);counter(kn[0],0,96645,95.1,1.6,v=>'৳'+fmt(v));counter(kn[1],0,31,95.2,1.4,v=>String(Math.round(v)));counter(kn[2],0,16,95.3,1.4,v=>String(Math.round(v)));
+tl.to(q('.cam',s9_),{scale:.9,y:-40,duration:1.2,ease:'power3.inOut'},96.2);pop(q('#one11',s9_),96.6,0,.5);
+
+/* ======================= S12 KINETIC DATA 99.34 - 105.57 ======================= */
+const s10_=S('s12',`<div class="cam">
+ <div id="g12a"><div class="ctr sub" style="top:560px;font-size:76px" id="k12a">${WD('ব্যবসায় শুধু')}</div>
+ <div class="ctr h" style="top:660px;font-size:132px" id="k12b">${WD('~~অর্ডার নেওয়াই~~')}</div>
+ <div class="ctr h" style="top:820px;font-size:132px" id="k12c">${WD('কাজ না।')}</div></div>
+ <div id="g12b"><div class="ctr sub" style="top:640px;font-size:80px" id="k12d">${WD('আসল কাজ হচ্ছে')}</div>
+ <div class="ctr h" style="top:760px;font-size:150px" id="k12e">${WD('ডাটা দেখে')}</div>
+ <div class="ctr h" style="top:950px;font-size:150px" id="k12f">${WD('[[সিদ্ধান্ত]] নেওয়া')}</div></div>
+ ${[['৳৯৬k',170,1330],['+১২%',780,1380],['৩১ অর্ডার',120,330],['CTR ৩.৮%',700,300],['ROAS ৪.২',380,1520]].map((d,k)=>`<div class="abs dd" style="left:${d[1]}px;top:${d[2]}px"><span class="pill mono" style="font-size:30px">${d[0]}</span></div>`).join('')}
+</div>`);
+scene(s10_,99.34,105.57);
+kin(q('#k12a',s10_),99.45);kin(q('#k12b',s10_),100.0);strike(q('#k12b',s10_),101.0);kin(q('#k12c',s10_),101.3);
+out(q('#g12a',s10_),102.4,{y:-120,filter:'blur(12px)'});
+kin(q('#k12d',s10_),102.6);kin(q('#k12e',s10_),103.1);kin(q('#k12f',s10_),103.7);
+qa('.dd',s10_).forEach((d,k)=>{pop(d,99.8+k*.25,0,.5);floaty(d,16,1.1,k*1.7)});
+
+/* ======================= S13 ADS 105.57 - 113.27 ======================= */
+const s11_=S('s13',`<div class="cam">
+ <div class="ctr h" style="top:160px;font-size:80px" id="t13">${WD('অ্যাড চলছে, টাকা যাচ্ছে…')}</div>
+ <div class="card" id="ad13" style="left:70px;top:340px;width:940px;padding:36px 40px">
+  <div class="row" style="gap:18px"><div class="tile" style="width:76px;height:76px;border-radius:22px;background:#E3EEFF;color:#2563EB">${I('mega',42)}</div><div class="ui" style="flex:1"><div class="lbl">ADS MANAGER · CAMPAIGN</div><div style="font-size:34px;font-weight:800">Eid Collection · Broad 18-35</div></div>
+   <div class="row" style="gap:12px"><span class="ui" style="font-size:22px;color:var(--green);font-weight:700">Active</span><div style="width:84px;height:46px;border-radius:23px;background:var(--green);position:relative"><i style="position:absolute;right:5px;top:5px;width:36px;height:36px;border-radius:18px;background:#fff"></i></div></div></div>
+  <div class="row" style="margin-top:34px;gap:24px">
+   <div style="flex:1;background:#FBF9F5;border-radius:26px;padding:26px"><div class="ui" style="font-size:24px;color:#7a736a">খরচ (৩ দিন)</div><div id="sp13" style="font:800 92px Inter,Hind">৳0</div><svg width="380" height="90"><path id="sl13" d="M0 85 C 60 80, 90 70, 140 60 S 240 30, 380 6" fill="none" stroke="#E5484D" stroke-width="6" stroke-linecap="round"/></svg></div>
+   <div style="flex:1;background:#FFF4F4;border-radius:26px;padding:26px"><div class="ui" style="font-size:24px;color:#7a736a">সেল</div><div style="font:800 92px Inter;color:var(--red)" id="so13">0</div><div class="ui" style="font-size:24px;color:var(--red);margin-top:8px">এখনো কোনো অর্ডার নেই</div></div></div>
+ </div>
+ <div class="card" id="ch13" style="left:70px;top:1000px;width:940px;padding:30px 40px"><div class="row" style="justify-content:space-between"><span class="h" style="font-size:38px">শেষ ৭ দিন</span><span class="row ui" style="gap:20px;font-size:22px"><span><i class="dot" style="background:#E5484D"></i> খরচ</span><span><i class="dot" style="background:#1D1A17"></i> অর্ডার</span></span></div>
+  <div class="row" style="gap:22px;align-items:flex-end;height:220px;margin-top:20px;position:relative">${[30,45,52,70,88,110,140].map(h=>`<div class="sb13" style="flex:1;height:${h*1.4}px;border-radius:14px;background:linear-gradient(#FCA5A5,#E5484D);transform-origin:bottom"></div>`).join('')}<div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:#1D1A17;border-radius:3px"></div></div>
+  <div class="row lbl" style="justify-content:space-between;margin-top:10px">${['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র'].map(d=>`<span>${d}</span>`).join('')}</div></div>
+ <div class="card" id="tg13" style="left:190px;top:1420px;width:700px;padding:34px;display:flex;align-items:center;gap:26px"><div class="tile" style="width:100px;height:100px;background:#F1ECE3">${I('eye',58)}</div><div class="ui"><div style="font-size:30px;font-weight:700">Status: Active ●</div><div style="font-size:24px;color:#8a837a">চালু আছে কিনা, শুধু এটুকু দেখা?</div></div></div>
+ <div class="ctr h" style="top:1650px;font-size:92px" id="t13b">${WD('দেখলেই [[হবে]] [[না]]')}</div>
+</div>`);
+scene(s11_,105.57,113.27);
+kin(q('#t13',s11_),105.7);inn(q('#ad13',s11_),105.8,{y:90});
+counter(q('#sp13',s11_),0,3450,106.2,3.0,v=>'৳'+fmt(v));
+const sl=q('#sl13',s11_);U.push(T=>{const L=420;sl.style.strokeDasharray=L;sl.style.strokeDashoffset=L*(1-eo(prog(T,106.2,3)))});
+tl.fromTo(q('#so13',s11_),{scale:1},{scale:1.25,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut',immediateRender:false},108.4);
+inn(q('#tg13',s11_),109.5,{y:70});inn(q('#ch13',s11_),106.6,{y:80});qa('.sb13',s11_).forEach((b,k)=>{gsap.set(b,{scaleY:0});tl.to(b,{scaleY:1,duration:.6,ease:'back.out(1.5)'},107+k*.18)});kin(q('#t13b',s11_),110.6);
+tl.to(q('#tg13',s11_),{opacity:.45,duration:.4},111.2);
+
+/* ======================= S14 INSIGHTS 113.27 - 123.01 ======================= */
+const s12_=S('s14',`<div class="cam">
+ <div class="ctr h" style="top:140px;font-size:72px" id="t14">${WD('বুঝতে হবে [[ঠিক কোথায়]]')}</div>
+ <div class="card ins" style="left:50px;top:290px;width:480px;height:620px;padding:30px"><div class="h" style="font-size:38px">কোন ক্যাম্পেইন কাজ করছে</div>
+  ${[['Eid Kurti · LAL','4.2x','#16A34A',96],['Blazer · Retarget','1.1x','#F59E0B',40],['Broad 18-35','0.4x','#E5484D',16]].map(c=>`<div class="ui" style="margin-top:28px"><div class="row" style="justify-content:space-between;font-size:22px"><span>${c[0]}</span><b style="color:${c[2]}">ROAS ${c[1]}</b></div><div style="height:22px;border-radius:11px;background:#F4F0E8;margin-top:8px"><div class="ib" style="height:100%;width:${c[3]}%;border-radius:11px;background:${c[2]};transform-origin:left"></div></div></div>`).join('')}</div>
+ <div class="card ins" style="left:550px;top:290px;width:480px;height:620px;padding:30px"><div class="h" style="font-size:38px">কোন ক্রিয়েটিভে ক্লিক</div>
+  <div class="row" style="gap:14px;margin-top:26px">${[['b_lav_c.png','3.8%','#16A34A'],['b_teal_c.png','1.2%','#8a837a'],['b_grey_c.png','0.6%','#E5484D']].map((c,k)=>`<div style="flex:1;text-align:center"><div style="height:200px;border-radius:20px;background:${k?'#F1ECE3':'#EAF9B8'};display:grid;place-items:center;${k?'':'box-shadow:0 0 0 4px #C8F03C'}">${IMG(c[0],'height:170px')}</div><div class="mono" style="font-size:28px;font-weight:700;color:${c[2]};margin-top:12px">${c[1]}</div><div class="lbl" style="font-size:16px">CTR</div></div>`).join('')}</div>
+  <div class="abs" id="cur14" style="left:120px;top:330px;color:var(--ink)"><svg viewBox="0 0 24 24" width="66" height="66"><path d="M4 3l7 18 2.5-7.5L21 11z" fill="#1D1A17" stroke="#fff" stroke-width="1.5"/></svg></div></div>
+ <div class="card ins" style="left:50px;top:940px;width:480px;height:620px;padding:30px"><div class="h" style="font-size:38px">কোথায় ড্রপ করছে</div>
+  <div class="row" style="gap:16px;align-items:flex-end;height:330px;margin-top:30px">${[[100,'Visit'],[62,'View'],[38,'Cart'],[14,'Checkout']].map((b,k)=>`<div style="flex:1;text-align:center"><div class="fb" style="height:${b[0]*3}px;border-radius:14px;background:${k==3?'#E5484D':'#C8F03C'};transform-origin:bottom"></div><div class="lbl" style="font-size:16px;margin-top:8px">${b[1]}</div></div>`).join('')}</div>
+  <span class="chip" id="drop14" style="background:#FDE2E2;color:var(--red);font-size:24px;margin-top:22px">${I('down',22)} Checkout-এ −৬২%</span></div>
+ <div class="card ins" style="left:550px;top:940px;width:480px;height:620px;padding:30px"><div class="h" style="font-size:38px">কোন প্রোডাক্টে আগ্রহ</div>
+  <div style="height:280px;border-radius:24px;background:#EAF9B8;margin-top:24px;display:grid;place-items:center">${IMG('b_lav_c.png','height:250px')}</div>
+  <div class="row ui" style="gap:12px;margin-top:22px"><span class="chip" style="background:#F4F0E8;font-size:24px">${I('eye',22)} ১.২k ভিউ</span><span class="chip" style="background:#F4F0E8;font-size:24px">${I('cart',22)} ১৮০ কার্ট</span></div></div>
+ <div class="ctr h" style="top:1620px;font-size:84px" id="t14b">${WD('এগুলো [[বুঝতে হবে]]।')}</div>
+</div>`);
+scene(s12_,113.27,123.01);
+kin(q('#t14',s12_),113.35);
+const ins=qa('.ins',s12_);[113.4,115.0,117.2,119.0].forEach((c,k)=>pop(ins[k],c,0,.7));
+qa('.ib',s12_).forEach((b,k)=>{gsap.set(b,{scaleX:0});tl.to(b,{scaleX:1,duration:.9,ease:'power3.out'},113.9+k*.2)});
+inn(q('#cur14',s12_),115.6,{x:200,y:200},.9);tl.to(q('#cur14',s12_),{scale:.8,duration:.12,yoyo:true,repeat:1},116.5);
+qa('.fb',s12_).forEach((b,k)=>{gsap.set(b,{scaleY:0});tl.to(b,{scaleY:1,duration:.7,ease:'back.out(1.4)'},117.5+k*.15)});pop(q('#drop14',s12_),118.4,0,.5);
+kin(q('#t14b',s12_),121.9);
+
+/* ======================= S15 HUB 123.01 - 130.72 ======================= */
+const hubs=[['box','Orders'],['mega','Ads'],['inbox','Inbox'],['tag','Stock'],['globe','Website'],['truck','Courier']];
+const s13_=S('s15',`<div class="cam">
+ <div class="ctr h" style="top:150px;font-size:76px" id="t15">${WD('সব ডাটা [[এক জায়গায়]]')}</div>
+ <svg class="abs" width="1080" height="1920" style="left:0;top:0" id="sv15">${hubs.map((h,k)=>{const a=-Math.PI/2+k/6*Math.PI*2;return `<line class="hl" x1="540" y1="800" x2="${540+Math.cos(a)*390}" y2="${800+Math.sin(a)*390}" stroke="#9BC21B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>`}).join('')}</svg>
+ ${hubs.map((h,k)=>{const a=-Math.PI/2+k/6*Math.PI*2;return `<div class="abs hb" style="left:${540+Math.cos(a)*390-110}px;top:${800+Math.sin(a)*390-60}px;width:220px"><div class="pill" style="font-size:28px;width:220px;justify-content:center"><span class="tile" style="width:48px;height:48px;border-radius:14px">${I(h[0],28)}</span>${h[1]}</div></div>`}).join('')}
+ ${hubs.map(()=>`<i class="abs pk" style="width:18px;height:18px;border-radius:9px;background:#9BC21B;left:0;top:0;box-shadow:0 0 18px #C8F03C"></i>`).join('')}
+ <div class="abs" id="core15" style="left:390px;top:650px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F3FFB8,#C8F03C 45%,#8DB514);display:grid;place-items:center;box-shadow:0 30px 100px -10px rgba(140,180,20,.7)">${LOGO(130)}</div>
+ <div class="card" id="dec15" style="left:90px;top:1300px;width:900px;padding:34px 38px">
+  <div class="row" style="gap:16px"><span class="tile" style="width:60px;height:60px;border-radius:18px;background:var(--ink);color:var(--lime)">${I('spark',34)}</span><span class="h" style="font-size:42px;flex:1">পরবর্তী সিদ্ধান্ত</span><span class="chip" style="background:#EAF9B8;font-size:22px">সহজ ✓</span></div>
+  <div class="ui dl" style="font-size:30px;margin-top:22px">${I('x',26,2.6)} <b>Broad 18-35</b> বন্ধ করুন · দিনে ৳১,১৫০ বাঁচবে</div>
+  <div class="ui dl" style="font-size:30px;margin-top:12px">${I('trend',26,2.4)} <b>Lavender Blazer</b>-এ বাজেট বাড়ান</div></div>
+</div>`);
+scene(s13_,123.01,130.72);
+kin(q('#t15',s13_),123.1);pop(q('#core15',s13_),123.3,0,.3);
+qa('.hb',s13_).forEach((h,k)=>{pop(h,123.6+k*.15,0,.5);floaty(h,8,1.2,k)});
+inn(qa('.hl',s13_),123.9,{},.6,.08);
+const pk=qa('.pk',s13_);U.push(T=>{pk.forEach((p,k)=>{const a=-Math.PI/2+k/6*Math.PI*2;const f=((T*.7+k*.17)%1);const r=390*(1-f);p.style.transform=`translate(${540+Math.cos(a)*r-9}px,${800+Math.sin(a)*r-9}px)`;p.style.opacity=T<124.4?0:Math.sin(f*Math.PI)})});
+U.push(T=>{const c=q('#core15',s13_);if(T>124)c.style.scale=1+Math.sin(T*4)*.025});
+inn(q('#dec15',s13_),126.6,{y:100});inn(qa('.dl',s13_),127.2,{x:-40},.6,.35);
+
+/* ======================= S16 AI ORB (dark) 130.72 - 136.03 ======================= */
+const s14_=S('s16',`<div class="cam">
+ <div class="abs" id="orb16" style="left:290px;top:420px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#F6FFC9 0%,#C8F03C 40%,#6E930B 100%);box-shadow:0 0 200px 50px rgba(200,240,60,.4)"><div style="position:absolute;inset:0;display:grid;place-items:center;font:800 90px Inter;color:#1D1A17">AI</div></div>
+ ${Array.from({length:14},(_,k)=>`<i class="abs pt" style="width:${8+k%3*4}px;height:${8+k%3*4}px;border-radius:50%;background:#C8F03C;left:0;top:0"></i>`).join('')}
+ <div id="g16a"><div class="ctr sub" style="top:1150px;font-size:66px;color:#b9b2a5" id="t16a">${WD('আর এখানেই')}</div>
+ <div class="ctr h" style="top:1250px;font-size:104px" id="t16b">${WD('AI-এর [[আসল]] ব্যবহার')}</div></div>
+ <div id="g16b"><div class="ctr h" style="top:1150px;font-size:100px" id="t16c">${WD('AI অন্ধভাবে')}</div>
+ <div class="ctr h" style="top:1290px;font-size:100px;color:var(--lime)" id="t16d">${WD('সিদ্ধান্ত নেবে না')}</div></div>
+</div>`,1);
+scene(s14_,130.72,136.03);
+qa('.mk',s14_).forEach(m=>m.style.color='#1D1A17');
+pop(q('#orb16',s14_),130.8,0,.3);U.push(T=>{q('#orb16',s14_).style.scale=1+Math.sin(T*2.4)*.03});
+qa('.pt',s14_).forEach((p,k)=>U.push(T=>{const a=k/14*Math.PI*2+T*(.4+k%3*.15);const r=330+k%4*30;p.style.transform=`translate(${540+Math.cos(a)*r}px,${670+Math.sin(a)*r*.45}px)`;p.style.opacity=(Math.sin(a)+1.3)/2.3*cl((T-131)/1)}));
+kin(q('#t16a',s14_),130.9);kin(q('#t16b',s14_),131.5);out(q('#g16a',s14_),132.8,{y:-60,filter:'blur(10px)'});
+kin(q('#t16c',s14_),133.15);kin(q('#t16d',s14_),133.9);
+
+/* ======================= S17 PERMISSIONS 136.03 - 145.72 ======================= */
+const perms=[['chat','কাস্টমার রিপ্লাই',1],['box','অর্ডার কনফার্ম',1],['tag','স্টক আপডেট',1],['mega','অ্যাড বাজেট বাড়ানো',0],['card','রিফান্ড / ডিসকাউন্ট',0]];
+const s15_=S('s17',`<div class="cam">
+ <div class="ctr h" style="top:140px;font-size:76px" id="t17">${WD('অনুমতি দেবেন [[আপনি]]')}</div>
+ <div class="card" id="pm17" style="left:60px;top:290px;width:960px;padding:34px 38px">
+  <div class="row" style="gap:16px;margin-bottom:10px"><span class="tile" style="width:64px;height:64px;border-radius:18px">${I('lock',36)}</span><span class="h" style="font-size:44px;flex:1">AI অনুমতি</span><span class="mono lbl">PERMISSIONS</span></div>
+  ${perms.map((p,k)=>`<div class="row ui pmr" style="gap:20px;padding:22px 6px;border-top:2px solid #F2EDE5"><span style="color:#5f584f">${I(p[0],38)}</span><span style="flex:1;font-size:32px;font-weight:700">${p[1]}</span>${p[2]?`<span class="chip au" style="background:#E7F8EE;color:var(--green);font-size:22px">Auto</span><div class="tg" style="width:96px;height:52px;border-radius:26px;background:#E2DCD1;position:relative"><i style="position:absolute;left:6px;top:6px;width:40px;height:40px;border-radius:20px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)"></i></div>`:`<span class="chip na" style="background:#FEF3C7;color:#B45309;font-size:24px">${I('lock',22)} অনুমতি লাগবে</span>`}</div>`).join('')}
+ </div>
+ <div class="card" id="ap17" style="left:80px;top:1120px;width:920px;padding:34px 38px">
+  <div class="row" style="gap:14px"><span class="tile" style="width:52px;height:52px;border-radius:16px;background:var(--ink);color:var(--lime)">${I('spark',30)}</span><span class="ui" style="font-size:24px;color:#8a837a;flex:1">AI · সিদ্ধান্ত দরকার</span><span class="chip" style="background:#FEF3C7;color:#B45309;font-size:22px">Needs approval</span></div>
+  <div class="row" style="gap:24px;margin-top:22px"><div style="width:150px;height:150px;border-radius:24px;background:#EAF9B8;display:grid;place-items:center">${IMG('b_lav_c.png','height:130px')}</div><div class="ui"><div style="font-size:38px;font-weight:800">অ্যাড বাজেট বাড়ানো</div><div style="font-size:26px;color:#5f584f;margin-top:6px">Requested ৳৫,০০০ · আপনার লিমিট ৳২,০০০</div><div class="chip" style="background:#FDE2E2;color:var(--red);font-size:20px;margin-top:10px">লিমিটের বাইরে, তাই আপনাকে জানাচ্ছে</div></div></div>
+  <div class="row" style="gap:16px;margin-top:28px"><div class="pill lime" id="apb" style="flex:1;justify-content:center;font-size:32px;box-shadow:none">${I('check',30,2.6)} <span id="apt">Approve</span></div><div class="pill" style="flex:1;justify-content:center;font-size:32px;box-shadow:0 0 0 2px #E7E0D4">Decline</div></div>
+ </div>
+ <div class="abs" id="cur17" style="left:330px;top:1600px"><svg viewBox="0 0 24 24" width="84" height="84"><path d="M4 3l7 18 2.5-7.5L21 11z" fill="#1D1A17" stroke="#fff" stroke-width="1.5"/></svg></div>
+ <div class="ctr h" style="top:1700px;font-size:84px" id="t17b">${WD('কন্ট্রোল [[আপনার হাতেই]]')}</div>
+</div>`);
+scene(s15_,136.03,145.72);
+kin(q('#t17',s15_),136.1);inn(q('#pm17',s15_),136.2,{y:90});inn(qa('.pmr',s15_),136.4,{x:-40},.6,.08);
+qa('.tg',s15_).forEach((g,k)=>{tl.to(g,{backgroundColor:'#16A34A',duration:.25},136.9+k*.45);tl.to(g.firstElementChild,{x:44,duration:.3,ease:'back.out(2)'},136.9+k*.45)});
+pop(qa('.au',s15_),136.95,.45,.4);pop(qa('.na',s15_),138.5,.35,.4);
+inn(q('#ap17',s15_),139.9,{y:300},.9);
+inn(q('#cur17',s15_),141.6,{x:300,y:300},.8);
+tl.to(q('#cur17',s15_),{x:-40,y:-150,duration:.7,ease:'power3.inOut'},142.3);
+tl.to(q('#apb',s15_),{scale:.94,duration:.1,yoyo:true,repeat:1},143.0);
+tl.to(q('#apb',s15_),{backgroundColor:'#1D1A17',color:'#C8F03C',duration:.3},143.15);
+U.push(T=>{q('#apt',s15_).textContent=T>143.15?'Approved · আপনার অনুমতিতে':'Approve'});
+tl.to(q('#cur17',s15_),{opacity:0,duration:.3},143.7);
+kin(q('#t17b',s15_),143.5);
+
+/* ======================= S18 OWNER 145.72 - 149.83 ======================= */
+const s16_=S('s18',`<div class="cam">
+ <div class="ctr sub" style="top:540px;font-size:72px" id="o1">${WD('কারণ AI আপনার ব্যবসার')}</div>
+ <div class="ctr h" style="top:650px;font-size:140px" id="o2">${WD('মালিক না,')}</div>
+ <div class="ctr" style="top:900px" id="cr18"><span class="tile" style="width:150px;height:150px;border-radius:44px;display:inline-grid">${I('crown',90,1.8)}</span></div>
+ <div class="ctr h" style="top:1090px;font-size:170px" id="o3">${WD('মালিক [[আপনি]]।')}</div>
+</div>`);
+scene(s16_,145.72,149.83);
+kin(q('#o1',s16_),145.8);kin(q('#o2',s16_),146.6);tl.to(q('#o2',s16_),{opacity:.35,duration:.4},147.7);
+pop(q('#cr18',s16_),147.8,0,.3);kin(q('#o3',s16_),148.0);
+tl.fromTo(q('#cr18',s16_),{rotation:0},{rotation:8,duration:.25,yoyo:true,repeat:3,immediateRender:false},148.5);
+
+/* ======================= S19-21 CHANNELS 149.83 - 172.82 ======================= */
+const ch=[['globe','ওয়েবসাইট',153.5],['fb','ফেসবুক',154.9],['wa','WhatsApp',155.8],['box','অর্ডার',156.8],['users','কাস্টমার ডাটা',157.6],['truck','কুরিয়ার',158.9],['mega','মার্কেটিং',159.8],['card','পেমেন্ট',160.9]];
+const scat=[[70,700,-7],[730,680,6],[400,900,-4],[50,1130,5],[740,1110,-6],[390,1340,4],[80,1560,-5],[730,1540,7]];
+const s17_=S('s19',`<div class="cam">
+ <div id="g19a"><div class="ctr sub" style="top:300px;font-size:64px" id="t19a">${WD('আর একটা জিনিস খুব গুরুত্বপূর্ণ')}</div>
+  <div class="ctr h" style="top:400px;font-size:94px" id="t19b">${WD('ব্যবসা শুধু [[ফেসবুক পেজে]]')}</div><div class="ctr h" style="top:520px;font-size:94px" id="t19c">${WD('থাকে না')}</div>
+  <div class="card" id="fbp" style="left:290px;top:820px;width:500px;padding:30px;text-align:center"><div class="av" style="width:130px;height:130px;margin:0 auto;background:#1877F2">${I('fb',80,2)}</div><div class="h" style="font-size:44px;margin-top:16px">আপনার পেজ</div><div class="ui" style="color:#8a837a;font-size:24px">১২k ফলোয়ার</div></div></div>
+ <div class="ctr h" style="top:290px;font-size:84px" id="t19d">${WD('সব আলাদা আলাদা জায়গায়')}</div>
+ <div class="ctr h" style="top:270px;font-size:96px" id="t19e">${WD('যত বড় হবেন,')}</div>
+ <div class="ctr h" style="top:400px;font-size:96px;color:var(--red)" id="t19f">${WD('তত বেশি ঝামেলা')}</div>
+ <div class="ctr sub" style="top:270px;font-size:58px" id="t19g">${WD('Brand Beats OS')}</div>
+ <div class="ctr h" style="top:350px;font-size:92px" id="t19h">${WD('একটা [[কানেক্টেড]] সিস্টেম')}</div>
+ <svg class="abs" width="1080" height="1920" style="left:0;top:0">
+  ${[[0,4],[1,3],[2,7],[5,1],[6,2],[3,5],[4,6],[0,7]].map(p=>`<path class="mess" d="M${scat[p[0]][0]+140} ${scat[p[0]][1]+90} Q 540 ${(scat[p[0]][1]+scat[p[1]][1])/2-200} ${scat[p[1]][0]+140} ${scat[p[1]][1]+90}" fill="none" stroke="#E5484D" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/>`).join('')}
+  ${ch.map(()=>`<line class="cl" x1="540" y1="1180" x2="540" y2="1180" stroke="#9BC21B" stroke-width="5" stroke-linecap="round"/>`).join('')}
+ </svg>
+ <div class="abs" id="core19" style="left:390px;top:1030px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F3FFB8,#C8F03C 45%,#8DB514);display:grid;place-items:center;box-shadow:0 30px 100px -10px rgba(140,180,20,.7)">${LOGO(130)}</div>
+ ${ch.map((c,k)=>`<div class="abs chw" style="left:0;top:0"><div class="card chc" style="position:relative;width:280px;height:180px;padding:26px;display:flex;flex-direction:column;justify-content:space-between"><div class="tile" style="width:74px;height:74px;border-radius:22px;${k==1?'background:#1877F2;color:#fff':k==2?'background:#25D366;color:#fff':''}">${I(c[0],42)}</div><div class="h" style="font-size:36px">${c[1]}</div><span class="chip nb" style="position:absolute;right:-14px;top:-14px;background:var(--red);color:#fff;font-size:24px">${[12,47,9,31,5,8,3,2][k]}</span></div></div>`).join('')}
+</div>`);
+scene(s17_,149.83,172.82,{noCam:true});
+kin(q('#t19a',s17_),149.9);kin(q('#t19b',s17_),151.2);kin(q('#t19c',s17_),152.2);pop(q('#fbp',s17_),151.4,0,.6);
+out(q('#g19a',s17_),153.2,{y:-80,filter:'blur(10px)'});
+kin(q('#t19d',s17_),153.7);out(q('#t19d',s17_),161.6);
+kin(q('#t19e',s17_),161.9);kin(q('#t19f',s17_),163.8);wig(q('#t19f',s17_),164.3,167.0,6,30);out([q('#t19e',s17_),q('#t19f',s17_)],166.9);
+kin(q('#t19g',s17_),167.4);kin(q('#t19h',s17_),167.9);
+const chw=qa('.chw',s17_),chc=qa('.chc',s17_);
+chc.forEach((c,k)=>pop(c,ch[k][2],0,.4));
+qa('.nb',s17_).forEach((b,k)=>{pop(b,162.0+k*.18,0,.2);tl.to(b,{scale:0,opacity:0,duration:.3},167.2)});
+qa('.mess',s17_).forEach((m,k)=>{gsap.set(m,{opacity:0});tl.to(m,{opacity:.75,duration:.4},162.4+k*.2);tl.to(m,{opacity:0,duration:.3},167.2)});
+gsap.set(q('#core19',s17_),{scale:0});tl.to(q('#core19',s17_),{scale:1,duration:.9,ease:'back.out(1.6)'},167.3);
+const cls=qa('.cl',s17_);
+U.push(T=>{const b=eio(prog(T,167.25,1.4));const chaos=cl((T-161.9)/1.5)*(1-cl((T-167.2)/.4));
+ chw.forEach((w,k)=>{const sx=scat[k][0],sy=scat[k][1];const a=-Math.PI/2+k/8*Math.PI*2+(T-167)*.18*b;
+  const ox=540+Math.cos(a)*350-140, oy=1180+Math.sin(a)*480-90;
+  const jx=Math.sin(T*23+k*3)*14*chaos, jy=Math.cos(T*19+k*2)*12*chaos;
+  const x=sx+(ox-sx)*b+jx, y=sy+(oy-sy)*b+jy+Math.sin(T*1.2+k)*8;
+  w.style.transform=`translate(${x}px,${y}px) rotate(${scat[k][2]*(1-b)+Math.sin(T*25+k)*3*chaos}deg) scale(${1-.25*b})`;
+  const l=cls[k];l.setAttribute('x2',540+(x+140-540)*cl((T-167.8)/.6));l.setAttribute('y2',1180+(y+90-1180)*cl((T-167.8)/.6));l.style.opacity=b;});});
+
+/* ======================= S22 STOREFRONT (Solène) 172.82 - 178.62 ======================= */
+const looks=[['b_lav_c.png','Lavender'],['b_teal_c.png','Teal'],['b_blue_c.png','Sky'],['b_grey_c.png','Ash'],['b_lav_c.png','Lavender'],['b_teal_c.png','Teal'],['b_blue_c.png','Sky'],['b_grey_c.png','Ash']];
+const STORE=(id)=>`<div class="abs" style="inset:0;background:#E9DFD0;overflow:hidden" id="${id}">
+  <div class="abs" style="inset:0;background:radial-gradient(60% 50% at 50% 45%,rgba(255,255,255,.65),transparent 72%)"></div>
+  <div class="row abs" style="left:34px;right:34px;top:70px;justify-content:space-between;font:600 20px Inter;letter-spacing:.28em"><span>ORLENE</span><span style="letter-spacing:.12em;font-size:17px">RAIL · SHOES · PERFUME</span><span style="letter-spacing:.1em">BAG (0)</span></div>
+  <div class="abs serif sh" style="left:0;right:0;top:150px;text-align:center;font-style:italic;font-size:118px;line-height:.92;color:#1d1a17">Tailored<br>for the city.</div>
+  <div class="abs wd-oval" style="left:36px;top:640px;width:480px;height:200px;border-radius:50%;border:1.5px solid rgba(29,26,23,.25);transform:rotate(-10deg)"></div>
+  <div class="abs" style="left:146px;top:930px;width:260px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,10,.3),transparent)"></div>
+  <div class="abs model" style="left:126px;top:360px;width:300px;display:flex;justify-content:center">${IMG('b_lav_c.png','height:600px')}</div>
+  ${looks.map(l=>`<div class="abs lk" style="left:0;top:0;width:110px"><div style="background:#fff;border-radius:14px;padding:8px;box-shadow:0 12px 30px -10px rgba(40,25,10,.35)"><div style="height:110px;display:grid;place-items:center;background:#F3EEE6;border-radius:9px">${IMG(l[0],'height:100px')}</div><div style="font:600 13px Inter;text-align:center;margin-top:6px">${l[1]}</div></div></div>`).join('')}
+  <p class="abs ld" style="left:0;right:0;top:560px;text-align:center;font:600 18px Inter;letter-spacing:.2em">LOADING LOOKS <b class="ldn serif" style="font-size:60px;letter-spacing:0;font-style:italic">000%</b></p>
+  <div class="abs info" style="left:34px;right:34px;bottom:40px">
+   <div class="mono" style="font-size:18px;letter-spacing:.1em">01 / 05 · EID 2027</div>
+   <div class="serif" style="font-size:52px;margin-top:6px">The Lavender set</div>
+   <div class="ui" style="font-size:26px;font-weight:700;margin-top:4px">৳2,499 <span style="font-weight:400;color:#6f685f;font-size:20px">· 3 pieces · S M L XL</span></div>
+   <div class="row" style="gap:12px;margin-top:16px"><div class="pill ink atb" style="font-size:22px;padding:16px 34px">Add to bag</div><div class="pill" style="font-size:22px;padding:16px 26px;background:transparent;box-shadow:0 0 0 1.5px #1d1a17">Next ${I('arrowR',20)}</div></div></div></div>`;
+const s18_=S('s22',`<div class="cam">
+ <div class="ctr h" style="top:110px;font-size:78px" id="t22">${WD('আপনার [[নিজের ওয়েবসাইট]]')}</div>
+ <div class="abs" id="ph22" style="left:250px;top:270px;width:580px;height:1220px;border-radius:84px;background:#111;padding:14px;box-shadow:0 60px 120px -30px rgba(40,30,10,.55)">
+  <div class="abs" style="left:14px;top:14px;right:14px;bottom:14px;border-radius:70px;overflow:hidden">${STORE('st22')}</div>
+  <div class="abs" style="left:215px;top:30px;width:150px;height:40px;border-radius:20px;background:#111"></div></div>
+ ${[['প্রোডাক্ট',40,760,174.8],['ছবি',40,560,176.35],['দাম',830,1300,176.1],['ক্যাটাগরি',800,400,176.8],['চেকআউট',800,1430,177.6]].map(c=>`<div class="abs co" style="left:${c[1]}px;top:${c[2]}px"><span class="pill lime" style="font-size:34px;padding:14px 28px"><span class="h" style="font-family:Anek">${c[0]}</span></span></div>`).join('')}
+ <div class="ctr h" style="top:1560px;font-size:56px;color:var(--mut)" id="t22b">${WD('প্রোডাক্ট, দাম, ছবি, ক্যাটাগরি, চেকআউট')}</div>
+</div>`);
+scene(s18_,172.82,178.62);
+kin(q('#t22',s18_),172.9);inn(q('#ph22',s18_),172.85,{y:500,rotation:6},1.1);
+const lk=qa('.lk',s18_),ldn=q('.ldn',s18_);
+counter(ldn,0,100,173.2,1.2,v=>String(Math.round(v)).padStart(3,'0')+'%');
+tl.to(q('.ld',s18_),{opacity:0,duration:.3},174.5);
+gsap.set(q('.info',s18_),{opacity:0,y:30});tl.to(q('.info',s18_),{opacity:1,y:0,duration:.6},174.6);
+U.push(T=>{const sp=.3+.7*eio(prog(T,174.4,1.0));const rot=T*.35;const sl=-10*Math.PI/180;
+ lk.forEach((e,k)=>{const a=k/8*Math.PI*2-rot;const c=Math.cos(a),near=(c+1)/2;const ox=Math.sin(a)*210*sp,oy=c*80*sp;
+  const x=276+ox*Math.cos(sl)-oy*Math.sin(sl)-55,y=740+ox*Math.sin(sl)+oy*Math.cos(sl)-(1-sp)*180-70;
+  e.style.transform=`translate(${x}px,${y}px) scale(${(.62+near*.42)*(.45+.55*(sp-.3)/.7)})`;e.style.opacity=(.55+near*.45)*cl((T-173)/.4);e.style.zIndex=c>.12?40:5;});});
+q('.model',s18_).style.zIndex=20;
+qa('.co',s18_).forEach(c=>{const t=[174.8,176.35,176.1,176.8,177.6][qa('.co',s18_).indexOf(c)];pop(c,t,0,.4)});
+kin(q('#t22b',s18_),174.9,.04);
+
+/* ======================= S23 ORDERS FROM EVERYWHERE 178.62 - 188.62 ======================= */
+const ordRow=(o)=>`<div class="mw"><div style="padding-bottom:16px"><div class="ui" style="background:#fff;border-radius:22px;padding:20px 24px;box-shadow:0 0 0 3px #C8F03C,0 16px 40px -18px rgba(120,160,20,.6)"><div class="row" style="gap:14px"><span style="font-size:28px;font-weight:800;color:var(--violet);text-decoration:underline">${o[0]}</span><span class="chip" style="background:${o[2]};color:${o[3]};font-size:20px">${o[1]}</span><span style="flex:1"></span><b style="font-size:30px">${o[4]}</b><span class="chip" style="border:2px solid #F59E0B;color:#F59E0B;font-size:20px">Placed ▾</span></div><div class="row" style="gap:12px;margin-top:12px">${AV(o[5][0],o[6],44)}<span style="font-size:24px;font-weight:700">${o[5]}</span><span style="font-size:20px;color:#8a837a;margin-left:auto">এইমাত্র</span></div></div></div></div>`;
+const s19_=S('s23',`<div class="cam">
+ <div class="ctr h" style="top:120px;font-size:72px" id="t23">${WD('যেখান থেকেই অর্ডার আসুক')}</div>
+ <div class="card src" style="left:50px;top:270px;width:300px;height:330px;overflow:hidden;padding:0"><div style="position:absolute;inset:0;transform:scale(.52);transform-origin:0 0;width:580px;height:640px">${STORE('st23').replace('bottom:40px','bottom:-200px')}</div><div class="abs" style="left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(255,255,255,.95) 40%)"><div class="pill ink" style="font-size:20px;padding:10px 18px;width:100%;justify-content:center">Place order ✓</div></div><span class="chip abs" style="left:14px;top:14px;background:#fff;font-size:18px">${I('globe',18)} Website</span></div>
+ <div class="card src" style="left:390px;top:270px;width:300px;height:330px;padding:22px"><div class="row" style="gap:10px"><div class="av" style="width:48px;height:48px;background:linear-gradient(135deg,#00B2FF,#A033FF)">${I('chat',26)}</div><b class="ui" style="font-size:24px">Messenger</b></div><div class="ui" style="background:#F1ECE3;border-radius:20px;padding:14px;font-size:22px;margin-top:20px">১টা M সাইজ দিন</div><div class="ui" style="background:var(--ink);color:#fff;border-radius:20px;padding:14px;font-size:22px;margin-top:12px">অর্ডার কনফার্ম ✓</div></div>
+ <div class="card src" style="left:730px;top:270px;width:300px;height:330px;padding:22px;background:#F0FBF3"><div class="row" style="gap:10px"><div class="av" style="width:48px;height:48px;background:#25D366">${I('wa',28)}</div><b class="ui" style="font-size:24px">WhatsApp</b></div><div class="ui" style="background:#fff;border-radius:20px;padding:14px;font-size:22px;margin-top:20px">Perfume ta nibo</div><div class="ui" style="background:#DCF8C6;border-radius:20px;padding:14px;font-size:22px;margin-top:12px">অর্ডার কনফার্ম ✓</div></div>
+ ${[0,1,2].map(k=>`<div class="abs tok" style="left:0;top:0;width:70px;height:70px;border-radius:35px;background:var(--lime);display:grid;place-items:center;box-shadow:0 10px 30px rgba(120,160,20,.6)">${I('box',36)}</div>`).join('')}
+ <div class="card" style="left:50px;top:680px;width:980px;height:1000px;overflow:hidden;background:#FBF9F5">
+  <div class="row" style="padding:30px 34px 14px;justify-content:space-between"><div class="ui"><div style="font-size:48px;font-weight:800">Orders</div><div style="font-size:22px;color:#8a837a">সব চ্যানেল · এক লিস্ট</div></div><span class="pill" style="background:var(--violet);color:#fff;font-size:24px">+ Create Order</span></div>
+  <div style="display:flex;flex-direction:column;padding:0 28px" id="oms23">
+   ${ordRow(['ORD-0035','AI · WhatsApp','#E7F8EE','#16A34A','৳812','Nusrat','#14B8A6'])}
+   ${ordRow(['ORD-0034','AI · Messenger','#E7F8EE','#16A34A','৳2,559','Tanvir','#F97316'])}
+   ${ordRow(['ORD-0033','Website · Facebook','#E3EEFF','#2563EB','৳2,619','Sumaiya','#D946EF'])}
+   ${[['ORD-0032','রাকিব হাসান'],['ORD-0031','Shahidul']].map(o=>`<div style="padding-bottom:16px"><div class="ui row" style="background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 0 0 2px #EFE9DF;gap:14px"><span style="font-size:28px;font-weight:800;color:var(--violet)">${o[0]}</span><span style="font-size:24px">${o[1]}</span><span style="flex:1"></span><span class="chip" style="border:2px solid #F59E0B;color:#F59E0B;font-size:20px">Placed</span></div></div>`).join('')}
+  </div></div>
+ <div class="ctr" style="top:1730px"><span class="pill ink" id="ok23" style="font-size:38px;padding:20px 40px"><span style="color:var(--lime)">${I('check',32,2.6)}</span> সব অর্ডার, এক সিস্টেমে</span></div>
+</div>`);
+scene(s19_,178.62,188.62);
+kin(q('#t23',s19_),178.7);
+const src=qa('.src',s19_);[178.8,181.3,182.2].forEach((c,k)=>pop(src[k],c,0,.6));
+const mw23=qa('#oms23>.mw',s19_);[[2,179.9],[1,183.0],[0,184.2]].forEach(([k,c])=>grow(mw23[k],c,.6));
+const tok=qa('.tok',s19_);[[0,179.2,200],[1,182.4,540],[2,183.6,880]].forEach(([k,c,x])=>U.push(T=>{const p=prog(T,c,.8);const e=eio(p);const tx=x+(540-x)*e,ty=440+(820-440)*e-Math.sin(p*Math.PI)*120;tok[k].style.transform=`translate(${tx-35}px,${ty-35}px) scale(${1-.4*e})`;tok[k].style.opacity=p>0&&p<1?1:0}));
+pop(q('#ok23',s19_),185.6,0,.5);
+
+/* ======================= S24 FEATURES 188.62 - 199.35 ======================= */
+const feats=[
+ ['truck','কুরিয়ার বুকিং',`<div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip" style="background:#E7F8EE;color:var(--green)">Pathao ✓</span><span class="chip" style="background:#E7F8EE;color:var(--green)">Steadfast ✓</span></div>`],
+ ['pin','অর্ডার ট্র্যাকিং',`<div style="position:relative;height:56px"><div style="position:absolute;left:0;right:0;top:26px;height:4px;background:#E7E0D4;border-radius:2px"></div><div class="trk" style="position:absolute;top:0;left:0;color:var(--ink)">${I('truck',48)}</div></div><div class="row lbl" style="justify-content:space-between;font-size:16px"><span>Placed</span><span>Shipped</span><span>Delivered</span></div>`],
+ ['users','ডুপ্লিকেট চেকিং',`<span class="chip" style="background:#FDE2E2;color:var(--red);font-size:20px">ডুপ্লিকেট · একই নম্বরে ২টি</span><span class="chip" style="background:#FDE2E2;color:var(--red);font-size:20px;margin-top:8px">High risk</span>`],
+ ['user','কাস্টমার ডাটা',`<div class="row" style="gap:-10px">${[0,1,2,3].map(k=>`<span style="margin-right:-14px">${AV(['M','R','T','S'][k],AVC[k],50)}</span>`).join('')}<span class="ui" style="margin-left:26px;font-size:22px;font-weight:700">১৬ জন · LTV ৳৬k</span></div>`],
+ ['trend','মার্কেটিং ট্র্যাকিং',`<span class="chip mono" style="background:#F4F0E8;font-size:18px">utm_source=fb</span><span class="chip mono" style="background:#F4F0E8;font-size:18px;margin-top:8px">utm_campaign=eid</span>`],
+ ['target','Meta Pixel',`<div class="ui" style="font-size:20px"><i class="dot"></i> PageView · AddToCart · Purchase</div>`],
+ ['code','GTM',`<div class="ui mono" style="font-size:20px"><i class="dot"></i> GTM-BB2026 · Published</div>`],
+ ['server','Server-Side Tracking',`<div class="ui" style="font-size:20px"><i class="dot"></i> CAPI · ৯৮% match</div>`]];
+const fc=[188.6,189.6,190.8,192.4,193.4,194.8,195.3,195.6];
+const s20_=S('s24',`<div class="cam">
+ <div class="ctr h" style="top:110px;font-size:72px" id="t24">${WD('আর এগুলোও থাকছে')}</div>
+ <div class="ctr h" style="top:110px;font-size:72px" id="t24b">${WD('সব [[একই সিস্টেমের]] অংশ')}</div>
+ ${feats.map((f,k)=>`<div class="card ft" style="left:${k%2?555:50}px;top:${250+Math.floor(k/2)*330}px;width:475px;height:300px;padding:28px"><div class="row" style="gap:16px"><div class="tile" style="width:70px;height:70px;border-radius:20px">${I(f[0],38)}</div><div class="h" style="font-size:36px;flex:1;line-height:1.1">${f[1]}</div></div><div style="margin-top:26px;display:flex;flex-direction:column;align-items:flex-start">${f[2]}</div></div>`).join('')}
+ <div class="ctr" style="top:1610px"><span class="pill" id="bb24" style="font-size:40px;padding:18px 36px;gap:18px">${LOGO(64)} <b style="font:800 40px Inter">Brand Beats OS</b></span></div>
+</div>`);
+scene(s20_,188.62,199.35);
+kin(q('#t24',s20_),188.7);
+qa('.ft',s20_).forEach((f,k)=>pop(f,fc[k],0,.6));
+const trk=q('.trk',s20_);U.push(T=>{trk.style.left=(cl((T-190.2)/3)*360)+'px'});
+out(q('#t24',s20_),196.9);kin(q('#t24b',s20_),197.2);
+qa('.ft',s20_).forEach((f,k)=>tl.to(f,{boxShadow:'0 0 0 4px #C8F03C, 0 30px 70px -24px rgba(120,160,20,.6)',duration:.3},197.2+k*.08));
+pop(q('#bb24',s20_),197.6,0,.5);
+
+/* ======================= S25 PRETTY SITE 199.35 - 202.9 ======================= */
+const s21_=S('s25',`<div class="cam">
+ <div class="ctr h" style="top:250px;font-size:96px" id="t25">${WD('শুধু একটা সুন্দর ওয়েবসাইট?')}</div>
+ <div class="card" id="br25" style="left:90px;top:540px;width:900px;height:900px;overflow:hidden;padding:0">
+  <div class="row" style="gap:10px;padding:18px 24px;background:#F3EEE6"><i style="width:14px;height:14px;border-radius:7px;background:#ff6b6b"></i><i style="width:14px;height:14px;border-radius:7px;background:#ffc14d"></i><i style="width:14px;height:14px;border-radius:7px;background:#4cd964"></i><span class="mono" style="margin-left:20px;font-size:18px;color:#8a837a">orlene.brandbeats.agency</span></div>
+  <div style="position:absolute;left:0;top:56px;width:580px;height:1220px;transform:scale(1.55);transform-origin:0 0">${STORE('st25')}</div></div>
+ <div class="abs" id="st25b" style="left:620px;top:470px"><span class="pill lime" style="font-size:36px;transform:rotate(6deg)">সুন্দর ✓</span></div>
+ <div class="ctr" style="top:1540px"><span class="pill ink h" id="no25" style="font-size:60px;padding:22px 50px;font-family:Anek"><span style="color:var(--lime)">যথেষ্ট না</span></span></div>
+</div>`);
+scene(s21_,199.35,202.9);
+kin(q('#t25',s21_),199.45);inn(q('#br25',s21_),199.5,{y:120});pop(q('#st25b',s21_),200.3,0,.4);
+gsap.set(q('#no25',s21_),{opacity:0,scale:2,rotation:-10});tl.to(q('#no25',s21_),{opacity:1,scale:1,rotation:-3,duration:.5,ease:'back.out(2)'},201.6);
+U.push(T=>{const L=qa('#st25 .lk',s21_);L.forEach((e,k)=>{const a=k/8*Math.PI*2-T*.35;const c=Math.cos(a),near=(c+1)/2;const ox=Math.sin(a)*210,oy=c*80;const sl=-10*Math.PI/180;e.style.transform=`translate(${276+ox*Math.cos(sl)-oy*Math.sin(sl)-55}px,${740+ox*Math.sin(sl)+oy*Math.cos(sl)-70}px) scale(${.62+near*.42})`;e.style.opacity=.55+near*.45;e.style.zIndex=c>.12?40:5})});
+qa('#st25 .ld',s21_).forEach(e=>e.style.display='none');q('#st25 .model',s21_).style.zIndex=20;
+
+/* ======================= S26 FUNNEL 202.9 - 215.6 ======================= */
+const fun=[['কয়জন আসল','Visitors',2480,100,203.1],['কয়জন প্রোডাক্ট দেখল','Product view',1120,72,206.1],['কয়জন Add to Cart','Add to cart',312,44,207.5],['কয়জন Checkout','Checkout',128,28,208.8],['শেষে কয়জন কিনল','Purchase',64,18,210.1]];
+const s22_=S('s26',`<div class="cam">
+ <div class="ctr h" style="top:130px;font-size:76px" id="t26">${WD('আপনি কি জানেন…')}</div>
+ <div class="card" id="fn26" style="left:50px;top:290px;width:980px;padding:40px 40px 30px">
+  ${fun.map((f,k)=>`<div class="fr" style="margin-bottom:54px"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="h" style="font-size:46px">${f[0]}</span><span class="mono fn" style="font-size:52px;font-weight:700">0</span></div><div style="height:84px;border-radius:22px;background:#F4F0E8;margin-top:14px;overflow:hidden"><div class="fbar" style="height:100%;width:${f[3]}%;border-radius:18px;background:linear-gradient(90deg,#E4F7A3,#9BC21B);transform-origin:left;display:flex;align-items:center;padding-left:20px;font:600 20px Inter;color:#3b4a0c">${f[1]}</div></div></div>`).join('')}
+  <div class="row" style="justify-content:flex-end"><span class="chip" id="cv26" style="background:var(--ink);color:var(--lime);font-size:26px;padding:10px 22px">কনভার্সন ২.৫৮%</span></div></div>
+ <div class="abs" id="qm26" style="left:50px;top:290px;width:980px;height:1200px;display:grid;place-items:center"><div style="font:800 420px Inter;color:rgba(29,26,23,.12)">?</div></div>
+ <div class="ctr h" style="top:1560px;font-size:84px" id="t26b">${WD('এগুলো না জানলে?')}</div>
+ <div class="ctr" style="top:1690px" id="t26c"><span class="h" style="font-size:110px;color:var(--red)">আন্দাজে ব্যবসা</span> <span id="dice26" style="display:inline-block;color:var(--red);vertical-align:-10px">${I('dice',110,1.8)}</span></div>
+</div>`);
+scene(s22_,202.9,215.6);
+kin(q('#t26',s22_),203.0);inn(q('#fn26',s22_),203.0,{y:100});
+qa('.fr',s22_).forEach((r,k)=>{const b=q('.fbar',r);gsap.set(r,{opacity:.25});tl.to(r,{opacity:1,duration:.3},fun[k][4]);gsap.set(b,{scaleX:0});tl.to(b,{scaleX:1,duration:.9,ease:'power3.out'},fun[k][4]);counter(q('.fn',r),0,fun[k][2],fun[k][4],.9,v=>fmt(v))});
+pop(q('#cv26',s22_),210.8,0,.5);
+tl.to(q('#fn26',s22_),{filter:'blur(14px)',opacity:.35,scale:.96,duration:.7},211.6);
+gsap.set(q('#qm26',s22_),{opacity:0,scale:.6});tl.to(q('#qm26',s22_),{opacity:1,scale:1,duration:.6,ease:'back.out(1.6)'},211.8);
+kin(q('#t26b',s22_),211.9);tl.to(q('#t26b',s22_),{y:-30,opacity:.5,duration:.4},213.9);
+inn(q('#t26c',s22_),214.1,{scale:.6},.6);tl.fromTo(q('#dice26',s22_),{rotation:0},{rotation:720,duration:1.2,ease:'power3.out',immediateRender:false},214.1);
+
+/* ======================= S27 DIFFERENT + JOURNEY 215.6 - 227.95 ======================= */
+const ms=[['আইডিয়া',140,1600],['ওয়েবসাইট',760,1380],['প্রথম অর্ডার',200,1090],['১০০+ অর্ডার',780,820],['স্কেল',300,560]];
+const s23_=S('s27',`<div class="cam">
+ <div id="p27a"><div class="abs" id="lg27" style="left:415px;top:560px">${LOGO(250)}</div>
+  <div class="ctr" style="top:880px" id="wm27"><span style="font:800 100px Inter;letter-spacing:-.03em">Brand Beats</span></div>
+  <div class="ctr h" style="top:1030px;font-size:96px" id="t27a">${WD('এখানেই [[আলাদা]]')}</div></div>
+ <div id="p27b"><div class="ctr sub" style="top:330px;font-size:66px" id="t27b">${WD('শুধু ওয়েবসাইট বানিয়ে দিয়ে')}</div>
+  <div class="card" id="wc27" style="left:240px;top:520px;width:600px;padding:34px;text-align:center"><div class="tile" style="width:130px;height:130px;margin:0 auto;border-radius:38px">${I('globe',76)}</div><div class="h" style="font-size:48px;margin-top:20px">ওয়েবসাইট ডেলিভারি ✓</div><div class="row" style="justify-content:center;gap:12px;margin-top:20px;color:var(--mut)" ><span id="hand27" style="display:inline-block">${I('hand',56)}</span><span class="ui" style="font-size:30px">বাই বাই!</span></div></div>
+  <div class="ctr h" style="top:1080px;font-size:110px" id="t27c">${WD('~~চলে যেতে~~')}</div><div class="ctr h" style="top:1230px;font-size:110px" id="t27d">${WD('[[চাই না]]')}</div></div>
+ <div id="p27c"><div class="ctr h" style="top:150px;font-size:70px" id="t27e">${WD('পুরো entrepreneurial journey')}</div>
+  <div class="ctr h" style="top:260px;font-size:70px" id="t27f">${WD('[[সহজ]] করতে চাই')}</div>
+  <svg class="abs" width="1080" height="1920" style="left:0;top:0"><path id="rd27" d="M 180 1700 C 180 1500, 820 1550, 820 1400 S 220 1250, 240 1100 S 840 950, 820 820 S 320 700, 340 560" fill="none" stroke="#E2DACB" stroke-width="44" stroke-linecap="round"/><path id="rd27b" d="M 180 1700 C 180 1500, 820 1550, 820 1400 S 220 1250, 240 1100 S 840 950, 820 820 S 320 700, 340 560" fill="none" stroke="#C8F03C" stroke-width="44" stroke-linecap="round"/><path d="M 180 1700 C 180 1500, 820 1550, 820 1400 S 220 1250, 240 1100 S 840 950, 820 820 S 320 700, 340 560" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 18"/></svg>
+  ${ms.map(m=>`<div class="abs msn" style="left:${m[1]-110}px;top:${m[2]-120}px;width:220px;text-align:center"><span class="pill" style="font-size:30px"><span class="h" style="font-family:Anek">${m[0]}</span></span></div>`).join('')}
+  <div class="abs" id="dot27" style="left:0;top:0;width:64px;height:64px;border-radius:32px;background:var(--ink);border:8px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3)"></div></div>
+</div>`);
+scene(s23_,215.6,227.95,{push:1.02});
+pop(q('#lg27',s23_),215.65,0,.3);inn(q('#wm27',s23_),215.8,{y:50});kin(q('#t27a',s23_),216.0);out(q('#p27a',s23_),217.0,{scale:.8,filter:'blur(10px)'});
+kin(q('#t27b',s23_),217.3);pop(q('#wc27',s23_),217.8,0,.6);
+tl.fromTo(q('#hand27',s23_),{rotation:-15},{rotation:15,duration:.3,yoyo:true,repeat:5,ease:'sine.inOut',immediateRender:false},218.6);
+kin(q('#t27c',s23_),219.6);strike(q('#t27c',s23_),220.9);kin(q('#t27d',s23_),221.2);out(q('#p27b',s23_),222.9,{y:-80,filter:'blur(10px)'});
+kin(q('#t27e',s23_),223.3,.05);kin(q('#t27f',s23_),224.0);
+const rd=q('#rd27b',s23_),dt=q('#dot27',s23_);const msn=qa('.msn',s23_);
+gsap.set(q('#p27c',s23_),{opacity:0});tl.to(q('#p27c',s23_),{opacity:1,duration:.4},223.1);
+U.push(T=>{const L=rd.getTotalLength();const p=eio(prog(T,223.4,4.2));rd.style.strokeDasharray=L;rd.style.strokeDashoffset=L*(1-p);const pt=rd.getPointAtLength(L*p);dt.style.transform=`translate(${pt.x-32}px,${pt.y-32}px)`;
+ msn.forEach((m,k)=>{const r=cl((p*4.05-k)*3+1);m.style.opacity=r;m.style.transform=`scale(${.6+.4*eo(r)})`})});
+
+/* ======================= S28 CATEGORIES 227.95 - 239.0 ======================= */
+const JAR=`<svg viewBox="0 0 200 220" width="200" height="220"><rect x="60" y="14" width="80" height="30" rx="8" fill="#C46A1C"/><path d="M48 50h104l12 30v110a22 22 0 01-22 22H58a22 22 0 01-22-22V80z" fill="#8A4B1F"/><path d="M48 50h104l12 30H36z" fill="#A55A22"/><rect x="56" y="110" width="88" height="56" rx="10" fill="#F6E7C8"/><text x="100" y="146" text-anchor="middle" font-family="Anek" font-weight="700" font-size="26" fill="#8A4B1F">খেজুর গুড়</text></svg>`;
+const SHOE=`<svg viewBox="0 0 260 150" width="280" height="160"><path d="M10 118 C 14 80, 30 50, 52 48 C 70 70, 100 78, 140 80 C 190 82, 240 92, 250 118 Z" fill="#1D1A17"/><path d="M10 118 H 250 V 132 a10 10 0 01-10 10 H 20 a10 10 0 01-10-10z" fill="#F6F1EA" stroke="#1D1A17" stroke-width="3"/><path d="M70 70 L 92 92 M 88 66 L 110 88 M 106 66 L 126 86" stroke="#C8F03C" stroke-width="6" stroke-linecap="round"/><path d="M150 96 C 180 96, 210 100, 236 112" stroke="#C8F03C" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const cats=[['কাপড়',IMG('b_lav_c.png','height:300px'),'#EFE7DA',227.95],['গুড়',JAR,'#F7E7C4',229.6],['জুতা',SHOE,'#E9F2DB',230.7],['কসমেটিকস',`<div class="row" style="gap:18px;align-items:flex-end"><div style="border-radius:20px;overflow:hidden">${IMG('perf_card.png','height:270px')}</div><svg viewBox="0 0 60 140" width="66" height="160"><rect x="10" y="70" width="40" height="70" rx="6" fill="#1D1A17"/><rect x="16" y="40" width="28" height="34" rx="4" fill="#C9A227"/><path d="M18 40 V 14 L 42 4 V 40 Z" fill="#E5484D"/></svg></div>`,'#F6E3E3',231.9]];
+const s24_=S('s28',`<div class="cam">
+ <div class="ctr h" style="top:140px;font-size:80px" id="t28">${WD('আপনি যা-ই বিক্রি করুন')}</div>
+ ${cats.map((c,k)=>`<div class="card ct" style="left:${k%2?555:50}px;top:${290+Math.floor(k/2)*620}px;width:475px;height:590px;padding:30px;display:flex;flex-direction:column"><div style="flex:1;border-radius:26px;background:${c[2]};display:grid;place-items:center;overflow:hidden">${c[1]}</div><div class="row" style="margin-top:22px;justify-content:space-between"><span class="h" style="font-size:52px">${c[0]}</span><span class="chip cu" style="background:var(--ink);color:var(--lime);font-size:22px">${I('gear',22)} কাস্টম</span></div></div>`).join('')}
+ <div class="ctr h" style="top:1560px;font-size:76px" id="t28b">${WD('আপনার প্রয়োজন [[অনুযায়ী]]')}</div>
+ <div class="ctr h" style="top:1680px;font-size:76px" id="t28c">${WD('সিস্টেম তৈরি')}</div>
+</div>`);
+scene(s24_,227.95,239.0);
+kin(q('#t28',s24_),228.0);qa('.ct',s24_).forEach((c,k)=>pop(c,cats[k][3]+.05,0,.6));
+pop(qa('.cu',s24_),235.0,.15,.3);kin(q('#t28b',s24_),235.3);kin(q('#t28c',s24_),236.3);
+qa('.ct',s24_).forEach((c,k)=>floaty(c,6,1,k*1.3));
+
+/* ======================= S29 LIFECYCLE 239.0 - 248.5 ======================= */
+const lc=[['users','আসবে',239.0],['eye','দেখবে',240.5],['chat','কথা বলবে',241.7],['cart','অর্ডার',242.4],['card','পেমেন্ট',243.3],['truck','ডেলিভারি',244.2],['trend','ডাটা → সিদ্ধান্ত',245.7]];
+const s25_=S('s29',`<div class="cam">
+ <div class="ctr h" style="top:150px;font-size:76px" id="t29">${WD('কাস্টমারের পুরো [[জার্নি]]')}</div>
+ <svg class="abs" width="1080" height="1920" style="left:0;top:0"><circle cx="540" cy="1000" r="380" fill="none" stroke="#E2DACB" stroke-width="10"/><circle id="arc29" cx="540" cy="1000" r="380" fill="none" stroke="#9BC21B" stroke-width="10" stroke-linecap="round" transform="rotate(-90 540 1000)"/></svg>
+ ${lc.map((l,k)=>{const a=-Math.PI/2+k/7*Math.PI*2;return `<div class="abs lcn" style="left:${540+Math.cos(a)*380-60}px;top:${1000+Math.sin(a)*380-60}px;width:120px;height:120px"><div class="tile lct" style="width:120px;height:120px;border-radius:60px;background:#fff;box-shadow:0 14px 34px -10px rgba(70,58,25,.35)">${I(l[0],56)}</div><div class="h" style="position:absolute;left:-80px;width:280px;text-align:center;top:130px;font-size:32px">${l[1]}</div></div>`}).join('')}
+ <div class="abs" style="left:290px;top:750px;width:500px;height:500px;border-radius:50%;background:#fff;box-shadow:0 30px 80px -20px rgba(70,58,25,.3);display:grid;place-items:center;text-align:center"><div><div id="lcI" style="color:#7aa312"></div><div class="h" id="lcT" style="font-size:66px;margin-top:10px"></div><div class="mono lbl" id="lcN" style="margin-top:10px"></div></div></div>
+</div>`);
+scene(s25_,239.0,248.5);
+kin(q('#t29',s25_),239.1);inn(qa('.lcn',s25_),239.2,{scale:.5},.6,.06);
+const arc=q('#arc29',s25_),lct=qa('.lct',s25_);
+U.push(T=>{let k=-1;lc.forEach((l,i)=>{if(T>=l[2])k=i});const C=2*Math.PI*380;const nxt=k<6?lc[k+1][2]:247.5;const seg=k<0?0:(k+cl((T-lc[Math.max(k,0)][2])/(nxt-lc[Math.max(k,0)][2]))*(k<6?1:1))/7;
+ arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C*(1-cl(seg));
+ lct.forEach((e,i)=>{const on=i<=k;e.style.background=on?'#C8F03C':'#fff';e.style.transform=`scale(${i==k?1.12:1})`});
+ if(k>=0&&q('#lcT',s25_).dataset.k!=k){q('#lcT',s25_).dataset.k=k;q('#lcT',s25_).textContent=lc[k][1];q('#lcI',s25_).innerHTML=I(lc[k][0],110,1.6);q('#lcN',s25_).textContent='STEP 0'+(k+1)+' / 07'}
+ const c=q('#lcT',s25_).parentNode;const p=k>=0?prog(T,lc[k][2],.35):0;c.style.opacity=p;c.style.transform=`scale(${.85+.15*eo(p)})`;});
+
+/* ======================= S30 MESS -> ONE 248.5 - 256.4 ======================= */
+const s26_=S('s30',`<div class="cam">
+ <div class="ctr h" style="top:150px;font-size:70px" id="t30">${WD('খাতা, ইনবক্স আর Excel-এ')}</div>
+ <div class="ctr h" style="top:260px;font-size:70px;color:var(--red)" id="t30b">${WD('ছড়িয়ে থাকবে না')}</div>
+ <div class="card ms" style="left:70px;top:460px;width:470px;height:560px;padding:34px;background:#FFF9E6;rotate:-7deg"><div class="row" style="gap:12px;color:#9a6a12">${I('book',40)}<b class="h" style="font-size:38px;color:var(--ink)">হিসাবের খাতা</b></div>${['রহিম · ২ পিস · ৳৪,৯৯৮','করিম · বাকি ৳৮০০','ডেলিভারি ১২/১১ ?','সুমি · ফেরত!!'].map(x=>`<div style="border-bottom:2px solid #E8DDB8;padding:16px 4px;font:500 30px Hind;color:#3b3428">${x}</div>`).join('')}</div>
+ <div class="card ms" style="left:560px;top:620px;width:460px;height:560px;padding:30px;rotate:6deg"><div class="row" style="gap:12px">${I('chat',40)}<b class="h" style="font-size:38px">ইনবক্স</b><span class="chip" style="background:var(--red);color:#fff;margin-left:auto">৯৯+</span></div>${['price?','L ache?','order dibo','reply den plz','??'].map((x,k)=>`<div class="row ui" style="gap:12px;margin-top:20px">${AV('ABCDE'[k],AVC[k],46)}<span style="font-size:24px">${x}</span><i class="dot" style="background:var(--violet);margin-left:auto"></i></div>`).join('')}</div>
+ <div class="card ms" style="left:150px;top:1120px;width:780px;height:470px;padding:0;overflow:hidden;rotate:-3deg"><div class="row" style="background:#1D7A45;color:#fff;padding:16px 24px;gap:12px">${I('sheet',34)}<span class="mono" style="font-size:24px">orders_final_v3 (2).xlsx</span></div><div style="display:grid;grid-template-columns:80px repeat(4,1fr);font:500 22px Inter">${Array.from({length:30},(_,k)=>`<div style="border:1px solid #E3E3E3;padding:12px;height:62px;${k%5==0?'background:#F3F3F3;color:#888':''}">${k%5==0?Math.floor(k/5)+1:['ORD-11','Rahim','৳2,499','#REF!','ORD-12','Karim','৳800','??'][k%8]}</div>`).join('')}</div></div>
+ <div class="card" id="db30" style="left:90px;top:520px;width:900px;padding:36px;background:#F6F3EE">
+  <div class="row" style="justify-content:space-between"><div class="ui"><div style="font-size:52px;font-weight:800">Dashboard</div><div style="font-size:22px;color:#8a837a">Welcome back! Here's what's happening today.</div></div><span class="chip" style="background:#E7F8EE;color:var(--green)"><i class="dot"></i> Live</span></div>
+  <div style="margin-top:26px;border:3px solid #22A55A;background:#EEFBF2;border-radius:26px;padding:26px"><div class="h" style="font-size:32px;color:#15803D">নভেম্বর ২০২৬-এর হিসাব</div><div class="row" style="gap:16px;margin-top:8px;align-items:baseline"><span class="h" style="font-size:40px">নিট লাভ:</span><span id="np30" style="font:800 76px Inter;color:#16A34A">৳90,487</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px">${[['Total Revenue','৳96,645'],['Orders','31'],['Products','13'],['Customers','16']].map(k=>`<div style="background:#fff;border-radius:22px;padding:22px;box-shadow:0 0 0 2px #ECE6DC"><div class="ui" style="font-size:22px;color:#6f685f">${k[0]}</div><div style="font:800 46px Inter;margin-top:4px">${k[1]}</div><div class="ui" style="font-size:18px;color:var(--green)">+100% vs last month</div></div>`).join('')}</div></div>
+ <div class="ctr h" style="top:1580px;font-size:84px" id="t30c">${WD('এক জায়গা থেকে [[পুরো ব্যবসা]]')}</div>
+</div>`);
+scene(s26_,248.5,256.4);
+kin(q('#t30',s26_),248.6);kin(q('#t30b',s26_),251.0);
+const msC=qa('.ms',s26_);msC.forEach((m,k)=>{pop(m,248.8+k*.4,0,.6);wig(m,249.5,252.4,5,6+k)});
+tl.to(msC,{x:(k)=>[300,-150,0][k],y:(k)=>[300,150,-250][k],scale:.2,opacity:0,rotate:0,duration:.8,ease:'power3.in',stagger:.08},252.2);
+pop(q('#db30',s26_),253.0,0,.5);counter(q('#np30',s26_),0,90487,253.2,1.4,v=>'৳'+fmt(v));
+kin(q('#t30c',s26_),253.9);
+
+/* ======================= S31 IDEA + NOT A JOB 256.4 - 261.95 ======================= */
+const s27_=S('s31',`<div class="cam">
+ <div id="p31a"><div class="abs" id="lg31" style="left:415px;top:520px">${LOGO(250)}</div>
+  <div class="ctr" style="top:840px" id="wm31"><span style="font:800 104px Inter;letter-spacing:-.03em">Brand Beats</span> <span class="pill lime" style="font:800 78px Inter;padding:2px 26px;vertical-align:14px">OS</span></div>
+  <div class="ctr h" style="top:1010px;font-size:88px" id="t31a">${WD('এটাই আমাদের [[আইডিয়া]]')}</div></div>
+ <div id="p31b"><div class="ctr h" style="top:250px;font-size:84px" id="t31b">${WD('আপনার জন্য আরেকটা')}</div>
+  <div class="card" id="job31" style="left:190px;top:470px;width:700px;padding:44px;rotate:-3deg"><div class="mono lbl" style="font-size:22px">APPOINTMENT LETTER</div><div class="h" style="font-size:58px;margin-top:10px">নিয়োগপত্র</div>
+   ${[['পদ','সারাদিন ব্যবসা চালানো'],['ডিউটি','২৪ ঘণ্টা · ৭ দিন'],['ছুটি','নেই']].map(r=>`<div class="row ui" style="justify-content:space-between;border-bottom:2px dashed #E7E0D4;padding:18px 0;font-size:30px"><span style="color:#8a837a">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+   <div class="abs" id="stp31" style="right:40px;bottom:60px;border:8px solid var(--red);color:var(--red);border-radius:20px;padding:6px 26px;font:800 74px Anek;rotate:-14deg">বাতিল</div></div>
+  <div class="ctr h" style="top:1330px;font-size:110px" id="t31c">${WD('চাকরি [[না]]।')}</div></div>
+</div>`);
+scene(s27_,256.4,261.95);
+pop(q('#lg31',s27_),256.45,0,.3);inn(q('#wm31',s27_),256.6,{y:50});kin(q('#t31a',s27_),257.0);out(q('#p31a',s27_),258.4,{scale:.85,filter:'blur(10px)'});
+kin(q('#t31b',s27_),258.7);inn(q('#job31',s27_),258.9,{y:200,rotation:8},.9);
+gsap.set(q('#stp31',s27_),{opacity:0,scale:2.5});tl.to(q('#stp31',s27_),{opacity:1,scale:1,duration:.35,ease:'power4.in'},260.3);wig(q('#job31',s27_),260.6,261.1,10,40);
+kin(q('#t31c',s27_),260.6);
+
+/* ======================= S32 SYSTEMIZE / AUTOMATE / AI 261.95 - 270.85 ======================= */
+const tri=[['grid','Systemize','কাজগুলো সিস্টেমে আনা',262.3],['bolt','Automate','অটোমেশনে কাজ কমানো',266.1],['spark','Intelligent','AI দিয়ে স্মার্ট করা',268.4]];
+const s28_=S('s32',`<div class="cam">
+ <div class="ctr h" style="top:180px;font-size:66px" id="t32">${WD('আমরা চাই আপনার repetitive কাজ')}</div>
+ ${tri.map((r,k)=>`<div class="card tr" style="left:60px;top:${420+k*380}px;width:960px;height:330px;padding:44px;display:flex;align-items:center;gap:40px"><div class="tile trt" style="width:200px;height:200px;border-radius:56px;background:#F1ECE3">${I(r[0],110,1.7)}</div><div><div style="font:800 96px Inter;letter-spacing:-.03em">${r[1]}</div><div class="h" style="font-size:46px;color:var(--mut)">${r[2]}</div></div><div class="mono" style="margin-left:auto;font-size:30px;color:#b0a89b;align-self:flex-start">0${k+1}</div></div>`).join('')}
+</div>`);
+scene(s28_,261.95,270.85);
+kin(q('#t32',s28_),262.0,.06);
+qa('.tr',s28_).forEach((r,k)=>{inn(r,tri[k][3],{x:k%2?300:-300},.9);tl.to(q('.trt',r),{backgroundColor:'#C8F03C',duration:.4},tri[k][3]+.3);
+ if(k<2)tl.to(r,{opacity:.55,scale:.97,duration:.4},tri[k+1][3])});
+tl.to(qa('.tr',s28_),{opacity:1,scale:1,duration:.5,stagger:.08},269.8);
+
+/* ======================= S33 FOUNDER CHORES 270.85 - 277.0 ======================= */
+const s29_=S('s33',`<div class="cam">
+ <div class="ctr sub" style="top:230px;font-size:66px" id="t33">${WD('উদ্যোক্তা হওয়ার মানে')}</div>
+ <div class="ctr h" style="top:330px;font-size:96px" id="t33b">${WD('সারাদিন এগুলো ~~করা~~ না')}</div>
+ <div class="card" id="td33" style="left:110px;top:560px;width:860px;padding:44px">
+  <div class="row" style="justify-content:space-between"><div class="h" style="font-size:52px">আজকের কাজ</div><span class="mono lbl">TO-DO</span></div>
+  ${[['box','অর্ডার কনফার্ম করা',271.6],['chat','ইনবক্সের রিপ্লাই দেওয়া',274.3],['truck','কুরিয়ার বুক করা',275.5]].map(r=>`<div class="row td" style="gap:26px;padding:34px 0;border-top:2px solid #F2EDE5"><div class="cb" style="width:66px;height:66px;border-radius:18px;border:4px solid #D6CFC2;display:grid;place-items:center;color:var(--ink)"><span class="ck" style="opacity:0">${I('check',44,3)}</span></div><span class="h tdx" style="font-size:46px;flex:1">${r[1]}</span><span class="chip auto" style="background:var(--ink);color:var(--lime);font-size:22px">${I('bolt',20)} BB OS · Auto</span></div>`).join('')}
+ </div>
+</div>`);
+scene(s29_,270.85,277.0);
+kin(q('#t33',s29_),270.9);kin(q('#t33b',s29_),271.4);strike(q('#t33b',s29_),273.0);inn(q('#td33',s29_),271.2,{y:100});
+qa('.td',s29_).forEach((r,k)=>{const c=[271.9,274.3,275.5][k];tl.to(q('.cb',r),{backgroundColor:'#C8F03C',borderColor:'#C8F03C',duration:.25},c);pop(q('.ck',r),c,0,.2);tl.to(q('.tdx',r),{opacity:.4,duration:.3},c+.1);pop(q('.auto',r),c+.1,0,.4)});
+
+/* ======================= S34 FORWARD 277.0 - 280.1 ======================= */
+const s30_=S('s34',`<div class="cam">
+ <div class="ctr sub" style="top:300px;font-size:70px" id="t34">${WD('উদ্যোক্তার কাজ হচ্ছে')}</div>
+ <div class="ctr h" style="top:400px;font-size:116px" id="t34b">${WD('ব্যবসাকে [[সামনে]]')}</div>
+ <div class="ctr h" style="top:550px;font-size:116px" id="t34c">${WD('নিয়ে যাওয়া')}</div>
+ <svg class="abs" width="1080" height="1920" style="left:0;top:0"><path id="gr34" d="M 90 1640 L 260 1520 L 400 1560 L 560 1360 L 700 1400 L 980 980" fill="none" stroke="#1D1A17" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="abs" id="ar34" style="left:0;top:0;width:150px;height:150px;border-radius:75px;background:var(--lime);display:grid;place-items:center;box-shadow:0 20px 60px rgba(120,160,20,.6)">${I('up',80,2.6)}</div>
+</div>`);
+scene(s30_,277.0,280.1);
+kin(q('#t34',s30_),277.05);kin(q('#t34b',s30_),277.6);kin(q('#t34c',s30_),278.2);
+const gr=q('#gr34',s30_),ar=q('#ar34',s30_);U.push(T=>{const L=gr.getTotalLength();const p=eio(prog(T,277.2,2.2));gr.style.strokeDasharray=L;gr.style.strokeDashoffset=L*(1-p);const pt=gr.getPointAtLength(L*p);ar.style.transform=`translate(${pt.x-75}px,${pt.y-75}px) rotate(${35*p}deg)`;ar.style.opacity=cl((T-277.2)/.3)});
+
+/* ======================= S35 END CARD 280.1 - END ======================= */
+const s31_=S('s35',`<div class="cam">
+ <div class="abs" id="orb35" style="left:140px;top:360px;width:800px;height:800px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,240,60,.75),rgba(200,240,60,0))"></div>
+ <div class="ctr sub" style="top:330px;font-size:58px" id="e35a">${WD('আর সেই journey সহজ করার জন্যই')}</div>
+ <div class="abs" id="lg35" style="left:390px;top:560px">${LOGO(300)}</div>
+ <div class="ctr" style="top:930px" id="wm35"><span style="font:800 124px Inter;letter-spacing:-.035em">Brand Beats</span> <span class="pill lime" style="font:800 92px Inter;padding:2px 30px;vertical-align:16px;box-shadow:none">OS</span></div>
+ <div class="ctr h" style="top:1110px;font-size:58px;color:var(--mut)" id="e35b">${WD('আপনার ব্যবসার অপারেটিং সিস্টেম')}</div>
+ <div class="ctr" style="top:1300px" id="e35c"><span class="pill ink" style="font:700 44px Inter;padding:22px 46px;letter-spacing:.02em">Create. <span style="color:var(--lime)">Connect.</span> Grow.</span></div>
+ <div class="ctr mono" style="top:1480px;font-size:36px;color:#6f685f" id="e35d">brandbeats.agency</div>
+</div>`);
+scene(s31_,280.1,END);
+kin(q('#e35a',s31_),280.15,.05);pop(q('#lg35',s31_),280.6,0,.3);inn(q('#wm35',s31_),281.0,{y:60,filter:'blur(12px)'});kin(q('#e35b',s31_),281.5,.05);pop(q('#e35c',s31_),282.1,0,.6);inn(q('#e35d',s31_),282.5,{y:20});
+U.push(T=>{q('#orb35',s31_).style.transform=`scale(${1+Math.sin(T*1.6)*.06})`});
+}
+window.seek=t=>{tl.seek(t,false);for(const f of U)f(t)};
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>{build();
+ Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{
+ // re-measure growers need layout with images: build already measured; ok
+ window.seek(0);window.READY=true;})});
+</script></body></html>
