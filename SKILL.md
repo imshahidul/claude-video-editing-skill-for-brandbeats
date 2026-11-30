@@ -61,6 +61,11 @@ This skill automates the production of high-converting, mobile-first (9:16) vert
 
 ## More in this repo
 
+**Read in this order before making a video:**
+1. `skills/brand-beats-motion-design/SKILL.md`: how the video looks and moves. Layout, type, the motion vocabulary with exact easings and springs, choreography, frame-by-frame determinism, UI recreation, scene recipes, and the QA checklist.
+2. This file (HTML/GSAP) or `skills/remotion-motion-video/SKILL.md` (Remotion): the tooling.
+3. `skills/brand-beats-video-sfx/SKILL.md`: the sound.
+
 - **Remotion version:** `skills/remotion-motion-video/SKILL.md` and the `remotion/` template. Use it when the video is asked for "with Remotion".
 - **Sound design with SFX Kit:** `skills/brand-beats-video-sfx/SKILL.md`. It uses 62 CC0 sounds from [wyzowl/sfx-kit](https://github.com/wyzowl/sfx-kit), kept in `assets/sfx-kit/` with their sync and level data. Mix with `scripts/sfx_kit_mix.py`: each sound starts at `moment − sync.at` and is lowered by its `under_voiceover_db` wherever it overlaps speech.
 - **Voiceover timing:** `scripts/align_voiceover.py script.txt voiceover.mp3` finds every sentence's start and end without speech recognition.

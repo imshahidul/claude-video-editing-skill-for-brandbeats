@@ -5,6 +5,8 @@ description: Build a 9:16 Bangla motion-graphics explainer in Remotion from a sc
 
 # Remotion motion video (Brand Beats style)
 
+Read `skills/brand-beats-motion-design/SKILL.md` first: it defines the look, the motion vocabulary and the scene recipes. This file covers only the Remotion mechanics.
+
 The template is in `remotion/` in this repo. `src/Scenes.tsx` holds the Customer Hunt video as a full worked example.
 
 ## 1. Timing first

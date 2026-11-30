@@ -20,6 +20,7 @@ python scripts/mix_sfx.py              # mix sound effects
 ## What's inside
 ```
 SKILL.md                       HTML/GSAP engine skill (original)
+skills/brand-beats-motion-design/  design + motion rules (read first)
 skills/remotion-motion-video/  Remotion workflow skill
 skills/brand-beats-video-sfx/  SFX Kit sound-design skill
 templates/index.html           HTML/GSAP starter
